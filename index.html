@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>安同的一天｜口語練習</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8ef;color:#263022;font:17px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:980px;margin:auto;padding:16px}
+h1,h2,h3{margin:.3em 0;line-height:1.35}
+.en{display:block;color:#68735f;font-size:.82em;font-weight:normal}
+.box{background:#fff;border:1px solid #dbe3cd;border-radius:16px;padding:16px;margin:14px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.grid .box{margin:0}
+button{font:inherit;line-height:1.3;border:0;border-radius:12px;padding:9px 14px;background:#e8eedc;color:#263022;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button .en{color:inherit;opacity:.8}
+.main{background:#527a3a;color:#fff}
+.rec{background:#c8452f;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid #bcc8ad;border-radius:10px}
+.pic{width:100%;border-radius:10px;display:block}
+.clocks{display:flex;gap:10px;align-items:center;justify-content:center;font-size:28px}
+.note{background:#fff6d8;border-radius:10px;padding:8px 12px;margin:8px 0}
+.help{border-left:4px solid #527a3a;padding:8px 12px;background:#f3f7ec}
+.hidden{display:none!important}
+.done{border:2px solid #527a3a}
+audio{width:100%}
+#party{position:fixed;inset:0;pointer-events:none;z-index:9}
+#cheer{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(90%,460px);z-index:10;text-align:center;box-shadow:0 10px 40px #0004}
+</style>
+</head>
+<body>
+<main>
+<header class="row" style="justify-content:space-between">
+  <h1>安同的一天<span class="en">Antong's Day · Chinese Speaking Practice</span></h1>
+  <button id="home">🏠 首頁<span class="en">Home</span></button>
+</header>
+<div id="demo" class="note hidden">⚠️ 示範模式：錄音不會傳給老師。<span class="en">Demo mode: recordings are NOT sent to the teacher.</span></div>
+
+<section id="landing" class="grid">
+  <div class="box"><h2>🧑‍🎓 學生入口<span class="en">Student entrance</span></h2><button class="main" data-go="sLogin">我是學生<span class="en">I am a student</span></button></div>
+  <div class="box"><h2>👩‍🏫 老師入口<span class="en">Teacher entrance</span></h2><button class="main" data-go="tLogin">我是老師<span class="en">I am a teacher</span></button></div>
+</section>
+
+<section id="sLogin" class="box hidden">
+  <form id="sForm">
+    <label>你的姓名<span class="en">Your name</span><input id="name" maxlength="30" required></label>
+    <label>四個數字的密碼（自己設定，下次用同一個）<span class="en">4-digit PIN (choose one and use it again next time)</span><input id="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required></label>
+    <p class="note">🎙️ 你的錄音會傳給老師。<span class="en">Your recordings will be sent to your teacher.</span></p>
+    <button class="main">開始練習<span class="en">Start</span></button>
+  </form>
+</section>
+
+<section id="practice" class="hidden">
+  <div class="box">
+    <h2 id="hello"></h2>
+    <h3>練習目的：用「動詞＋多久」說一說安同的一天。<span class="en">Goal: Use "Verb + time duration" to talk about Antong's day.</span></h3>
+    <p><b>句型：主詞＋動詞＋多久＋（的）＋受詞</b><span class="en">Pattern: Subject + Verb + Duration + (的) + Object</span></p>
+    <p>例：他早上上一個鐘頭的網。<span class="en">e.g. He spends one hour online in the morning. (鐘頭 = hour)</span></p>
+    <ol>
+      <li>看圖和時鐘，算一算多久。<span class="en">Look at the picture and clocks. How long did it take?</span></li>
+      <li>按「錄音」，說一個句子，再按「停止」。<span class="en">Press Record, say a sentence, then press Stop.</span></li>
+      <li>聽一聽、看分數。可以再錄一次。<span class="en">Listen, check your score, and try again if you like.</span></li>
+    </ol>
+    <div class="row"><button id="sayIntro">🔊 聽例句<span class="en">Hear the example</span></button></div>
+    <p class="note">請用 Chrome、Edge 或 Safari 開啟，並允許使用麥克風。<span class="en">Open in Chrome, Edge or Safari and allow the microphone.</span></p>
+    <img class="pic" alt="安同的一天：六張圖和時鐘 Six pictures of Antong's day with clocks" src="https://liqilaoshi.github.io/taiwan-kouyu-lianxi/Antongsday.jpg">
+    <p><b id="progress"></b></p>
+    <button id="refresh">🔄 看老師的回饋<span class="en">Check teacher feedback</span></button>
+  </div>
+  <div id="cards" class="grid"></div>
+</section>
+
+<section id="tLogin" class="box hidden">
+  <form id="tForm">
+    <label>老師密碼<span class="en">Teacher password</span><input id="tpw" type="password" required></label>
+    <div class="row"><button class="main">登入<span class="en">Log in</span></button></div>
+  </form>
+</section>
+
+<section id="teacher" class="hidden">
+  <div class="box">
+    <div class="row"><button id="tReload">🔄 重新整理<span class="en">Reload</span></button></div>
+    <label>選擇學生<span class="en">Filter by student</span><select id="filter"></select></label>
+  </div>
+  <div id="list"></div>
+</section>
+</main>
+<canvas id="party" class="hidden"></canvas>
+<div id="cheer" class="box hidden">
+  <h2>🎉 太棒了！六題都完成了！<span class="en">Amazing! You finished all six!</span></h2>
+  <p>你勇敢開口說中文，真的很厲害。每說一次，就進步一點！<span class="en">You were brave to speak Chinese. Every try makes you better!</span></p>
+  <button class="main" id="closeCheer">好！<span class="en">Yay!</span></button>
+</div>
+
+<script>
+/* ===== 老師只需要改這裡 ===== */
+const CONFIG = {
+  API_URL: "https://script.google.com/macros/s/AKfycbxBI3C_xWYiBg54sUKj27INRmrcep2xFhDpEUt4kWs4gR-t9iU0-AVxgnnsFlH--YVx/exec",   // 貼上 Google Apps Script 的網址（結尾是 /exec）
+  AUDIO: {}      // 選填：老師真人錄音，例如 { intro:"audio/intro.mp3", q1:"audio/q1.mp3" }
+};
+/* =========================== */
+
+const INTRO = "他早上上一個鐘頭的網。";
+const Q = [
+ {pos:"上排左 Top left", icon:"💻", word:"上網", en:"go online", t:["8:00","9:00"], start:"早上 (in the morning)",
+  ans:"他早上上一個鐘頭的網。", tr:"He spends an hour online in the morning.",
+  pat:/上了?一個鐘頭的?網/, dur:/一個鐘頭/, act:/網/},
+ {pos:"上排中 Top middle", icon:"🏫", word:"上中文課", en:"attend Chinese class", t:["10:00","1:00"], start:"然後 (then)",
+  ans:"然後，上三個鐘頭的中文課。", tr:"Then he has three hours of Chinese class.",
+  pat:/上了?三個鐘頭的?(中文)?課/, dur:/三個鐘頭/, act:/課|中文/},
+ {pos:"上排右 Top right", icon:"🏊", word:"游泳", en:"swim", t:["1:00","1:30"], start:"下課以後 (after class)",
+  ans:"下課以後，他去游泳游半個鐘頭的泳。", tr:"After class, he swims for half an hour.",
+  pat:/游了?半個鐘頭的?泳/, dur:/半個鐘頭/, act:/游泳|泳/},
+ {pos:"下排左 Bottom left", icon:"📚", word:"看書", en:"read", t:["2:00","6:00"], start:"下午 (in the afternoon)",
+  ans:"下午，他去圖書館看書，看了四個鐘頭的書。", tr:"In the afternoon, he reads at the library for four hours.",
+  pat:/看了?四個鐘頭的?書/, dur:/四個鐘頭/, act:/書/},
+ {pos:"下排中 Bottom middle", icon:"🍳", word:"做飯", en:"cook", t:["6:30","7:30"], start:"本來 (originally)",
+  ans:"本來，他想在家做飯，做一個鐘頭的飯。", tr:"At first, he wanted to cook at home for an hour.",
+  pat:/做了?一個鐘頭的?(飯|菜)/, dur:/一個鐘頭/, act:/飯|菜/},
+ {pos:"下排右 Bottom right", icon:"🍽️", word:"吃飯", en:"eat a meal", t:["8:00","9:30"], start:"但是 (but)",
+  ans:"但是，朋友約他去餐廳吃飯，後來，他們吃了一個半鐘頭的飯才回家。", tr:"But a friend invited him to a restaurant, and they ate for an hour and a half before going home.",
+  pat:/吃了?一個半鐘頭的?(晚)?飯/, dur:/一個半鐘頭/, act:/飯/}
+];
+
+const $ = id => document.getElementById(id);
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; }
+function bi(tag, zh, en, cls){ const e=el(tag,cls,zh); e.appendChild(el("span","en",en)); return e; }
+function setBi(e, zh, en){ e.textContent=zh; e.appendChild(el("span","en",en)); }
+
+let user=null, teacherPw="", session=0, busy=false, rows=[], celebrated=false;
+const done=new Set(), ui=[];
+
+function show(id){
+  ["landing","sLogin","practice","tLogin","teacher"].forEach(s=>$(s).classList.toggle("hidden",s!==id));
+}
+async function api(data){
+  const r=await fetch(CONFIG.API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+  const j=await r.json();
+  if(!j.ok) throw new Error(j.error||"error");
+  return j;
+}
+
+/* ---------- 台灣口音語音：只使用 zh-TW，絕不退回其他口音 ---------- */
+function twVoice(){
+  if(!window.speechSynthesis) return null;
+  const list=speechSynthesis.getVoices().filter(v=>/^(zh|cmn)(-hant)?-tw/i.test(v.lang.replace(/_/g,"-")));
+  return list.find(v=>/natural|hsiao|google|mei-?jia|美佳/i.test(v.name)) || list[0] || null;
+}
+if(window.speechSynthesis) speechSynthesis.getVoices();
+let player=null;
+function speak(key,text,rate){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  if(player) player.pause();
+  if(CONFIG.AUDIO[key]){ player=new Audio(CONFIG.AUDIO[key]); player.playbackRate=rate<0.8?0.8:1; player.play(); return; }
+  const v=twVoice();
+  if(!v){ alert("這個裝置沒有台灣中文語音。請換用電腦版 Edge 或 Chrome，或在裝置設定中下載「中文（台灣）」語音。\n\nNo Taiwan Mandarin voice found. Try Edge or Chrome on a computer, or download the Chinese (Taiwan) voice in your device settings."); return; }
+  const u=new SpeechSynthesisUtterance(text);
+  u.voice=v; u.lang="zh-TW"; u.rate=rate;
+  speechSynthesis.speak(u);
+}
+
+/* ---------- 智能評分 ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+// Android 上同時錄音和辨識容易互相搶麥克風，所以分開做
+const separate = /Android/i.test(navigator.userAgent);
+function normalize(s){
+  return s.replace(/[\s，。、！？,!?]/g,"").replace(/个/g,"個").replace(/钟|鍾/g,"鐘").replace(/头/g,"頭")
+    .replace(/(1\.5|一點五)個?/g,"一個半").replace(/1/g,"一").replace(/3/g,"三").replace(/4/g,"四")
+    .replace(/小時|小时/g,"鐘頭").replace(/([一三四])鐘頭/g,"$1個鐘頭").replace(/遊/g,"游").replace(/作(?=飯|菜|了|一)/g,"做")
+    .replace(/饭/g,"飯").replace(/网/g,"網").replace(/书/g,"書").replace(/课/g,"課").replace(/\.$/,"");
+}
+function grade(i,said){
+  const q=Q[i], s=normalize(said);
+  const p=q.pat.test(s), d=q.dur.test(s), a=q.act.test(s);
+  const score=(p?60:0)+(d?25:0)+(a?15:0);
+  const tips=[];
+  if(!a) tips.push(["活動的詞再說一次："+q.word,"Say the activity word again: "+q.en]);
+  if(!d) tips.push(["看看時鐘，是多久？","Check the clocks. How long is it?"]);
+  if(!p) tips.push(["注意順序：動詞＋多久＋（的）＋受詞","Word order: Verb + Duration + (的) + Object"]);
+  return {score,tips};
+}
+function listen(onText){
+  if(!SR) return null;
+  const r=new SR(); r.lang="zh-TW"; r.continuous=true; r.interimResults=true;
+  let text="";
+  r.onresult=e=>{ text=Array.from(e.results).map(x=>x[0].transcript).join(""); };
+  const finished=new Promise(res=>{ r.onend=()=>{ onText&&onText(text); res(text); }; r.onerror=()=>{}; });
+  try{ r.start(); }catch(e){ return null; }
+  return {stop(){ try{r.stop();}catch(e){} setTimeout(()=>{ try{r.abort();}catch(e){} },4000); return finished; }, finished, rec:r};
+}
+function showScore(c,i,text){
+  c.result.replaceChildren(); c.result.className="note";
+  if(!text){
+    c.result.appendChild(bi("div","電腦沒有聽清楚。請再試一次，老師也會聽你的錄音。","The computer could not hear you clearly. Try again. Your teacher can still listen."));
+    return null;
+  }
+  const g=grade(i,text);
+  c.result.appendChild(bi("h3",(g.score===100?"🌟🌟🌟 ":g.score>=60?"🌟🌟 ":"🌟 ")+g.score+" 分", g.score===100?"Perfect!":g.score>=60?"Good job!":"Nice try. Keep going!"));
+  c.result.appendChild(bi("div","電腦聽到："+text,"The computer heard this"));
+  g.tips.forEach(t=>c.result.appendChild(bi("div","👉 "+t[0],t[1])));
+  c.result.appendChild(bi("div","分數只看詞語和句型，聲調由老師來聽。","The score checks words and word order only. Your teacher checks tones."));
+  return g.score;
+}
+
+/* ---------- 錄音 ---------- */
+async function toggleRecord(i){
+  const c=ui[i];
+  if(c.recorder){ if(c.recorder.state==="recording") c.recorder.stop(); return; }
+  if(busy) return;
+  if(!navigator.mediaDevices || !window.MediaRecorder){ alert("這個瀏覽器不能錄音，請改用 Chrome 或 Safari。\nThis browser cannot record. Please use Chrome or Safari."); return; }
+  busy=true;
+  const mine=session;
+  let stream;
+  try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }
+  catch(e){ busy=false; alert("請允許使用麥克風。\nPlease allow microphone access."); return; }
+  if(mine!==session){ stream.getTracks().forEach(t=>t.stop()); busy=false; return; }
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  const type=["audio/webm;codecs=opus","audio/mp4","audio/webm"].find(t=>MediaRecorder.isTypeSupported(t));
+  const mr=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:48000}:{});
+  const chunks=[];
+  const sr=separate?null:listen();
+  const timer=setTimeout(()=>{ if(mr.state==="recording") mr.stop(); },60000);
+  mr.ondataavailable=e=>chunks.push(e.data);
+  mr.onstop=async()=>{
+    clearTimeout(timer);
+    stream.getTracks().forEach(t=>t.stop());
+    c.rec.disabled=true;
+    const text=sr?await sr.stop():"";
+    c.recorder=null; busy=false; c.rec.disabled=false;
+    setBi(c.rec,"🎙️ 再錄一次","Record again");
+    if(mine!==session) return;
+    const blob=new Blob(chunks,{type:mr.mimeType||type});
+    c.audio.src=URL.createObjectURL(blob);
+    c.play.disabled=c.scoreBtn.disabled=false;
+    c.take={blob,text,score:text?grade(i,text).score:"",id:Date.now()+"-"+Math.random().toString(36).slice(2,8)};
+    c.result.className="hidden";
+    upload(i,c.take);
+  };
+  c.recorder=mr; mr.start();
+  setBi(c.rec,"⏹️ 停止","Stop");
+}
+const toBase64=b=>new Promise((res,rej)=>{ const f=new FileReader(); f.onload=()=>res(f.result.split(",")[1]); f.onerror=rej; f.readAsDataURL(b); });
+async function upload(i,take){
+  const c=ui[i], mine=session, who=user;
+  c.retry.classList.add("hidden");
+  if(!CONFIG.API_URL){ setBi(c.status,"✅ 已錄好（示範模式，沒有傳送）","Recorded (demo mode, not sent)"); markDone(i); return; }
+  setBi(c.status,"⏳ 傳送中…請不要關閉網頁","Sending… please keep this page open");
+  try{
+    await api({action:"upload",name:who.name,pin:who.pin,q:i+1,id:take.id,mime:take.blob.type,audio:await toBase64(take.blob),text:take.text,score:take.score});
+    if(mine!==session || c.take!==take) return;
+    setBi(c.status,"✅ 已傳給老師","Sent to your teacher"); markDone(i);
+  }catch(e){
+    if(mine!==session || c.take!==take) return;
+    setBi(c.status,"❌ 傳送失敗，請按「重新傳送」","Not sent. Press Resend.");
+    c.retry.classList.remove("hidden");
+  }
+}
+async function scoreNow(i){
+  const c=ui[i], take=c.take;
+  if(take.text) return showScore(c,i,take.text);
+  if(!SR){ c.result.className="note"; c.result.replaceChildren(bi("div","這個瀏覽器不支援智能評分，老師會聽你的錄音。","Smart scoring is not supported here. Your teacher will listen.")); return; }
+  if(busy) return;
+  busy=true; c.scoreBtn.disabled=true;
+  c.result.className="note";
+  c.result.replaceChildren(bi("div","🎤 為了評分，請現在再說一次。","To get a score, say your sentence again now."));
+  const l=listen();
+  let text="";
+  if(l){ l.rec.continuous=false; const t=setTimeout(()=>l.stop(),15000); text=await l.finished; clearTimeout(t); }
+  busy=false; c.scoreBtn.disabled=false;
+  if(c.take===take) showScore(c,i,text);
+}
+
+/* ---------- 畫面 ---------- */
+function clock(time){
+  const [h,m]=time.split(":").map(Number);
+  const hand=(deg,len,w)=>{ const a=deg*Math.PI/180; return `<line x1="50" y1="50" x2="${50+len*Math.sin(a)}" y2="${50-len*Math.cos(a)}" stroke="#263022" stroke-width="${w}" stroke-linecap="round"/>`; };
+  let nums="";
+  for(let n=1;n<=12;n++){ const a=n*Math.PI/6; nums+=`<text x="${50+36*Math.sin(a)}" y="${54-36*Math.cos(a)}" font-size="10" text-anchor="middle">${n}</text>`; }
+  return `<svg viewBox="0 0 100 100" width="96" role="img" aria-label="${time}"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#9fd3e0" stroke-width="4"/>${nums}${hand(h*30+m/2,22,4)}${hand(m*6,30,2)}</svg>`;
+}
+function button(zh,en,fn,cls){ const b=bi("button",zh,en,cls); b.type="button"; b.onclick=fn; return b; }
+function build(){
+  $("cards").replaceChildren(); ui.length=0; done.clear(); celebrated=false;
+  Q.forEach((q,i)=>{
+    const card=el("article","box"), c={card};
+    card.appendChild(bi("h3",`第${i+1}題 ${q.icon} ${q.word}`,`Question ${i+1} · ${q.en} · Picture: ${q.pos}`));
+    const cl=el("div","clocks"); cl.innerHTML=clock(q.t[0])+"<span>➜</span>"+clock(q.t[1]); card.appendChild(cl);
+    card.appendChild(bi("div","開頭可以用："+q.start.split(" ")[0],"You can start with: "+q.start));
+    const help=el("div","help hidden");
+    help.appendChild(el("b",null,q.ans)); help.appendChild(el("span","en",q.tr));
+    const hr=el("div","row");
+    hr.append(button("🔊 聽","Listen",()=>speak("q"+(i+1),q.ans,0.95)),button("🐢 慢速","Slow",()=>speak("q"+(i+1),q.ans,0.65)));
+    help.appendChild(hr);
+    card.append(Object.assign(el("div","row"),{}));
+    card.lastChild.appendChild(button("💡 幫助","Help",()=>help.classList.toggle("hidden")));
+    card.appendChild(help);
+    c.rec=button("🎙️ 錄音","Record",()=>toggleRecord(i),"rec");
+    c.play=button("▶️ 回放","Play back",()=>{ c.audio.currentTime=0; c.audio.play(); });
+    c.scoreBtn=button("⭐ 智能評分","Smart score",()=>scoreNow(i),"main");
+    c.play.disabled=c.scoreBtn.disabled=true;
+    const row=el("div","row"); row.append(c.rec,c.play,c.scoreBtn); card.appendChild(row);
+    c.audio=new Audio();
+    c.status=el("div");
+    c.retry=button("📤 重新傳送","Resend",()=>upload(i,c.take)); c.retry.classList.add("hidden");
+    c.result=el("div","hidden");
+    c.fb=el("div","help hidden");
+    card.append(c.status,c.retry,c.result,c.fb);
+    $("cards").appendChild(card); ui.push(c);
+  });
+  progress();
+}
+function progress(){ setBi($("progress"),`完成 ${done.size} / 6`,`${done.size} of 6 done`); }
+function markDone(i,quiet){
+  done.add(i); ui[i].card.classList.add("done"); progress();
+  if(done.size===6 && !celebrated){ celebrated=true; if(!quiet) party(); }
+}
+function party(){
+  const cv=$("party"), g=cv.getContext("2d");
+  cv.width=innerWidth; cv.height=innerHeight;
+  cv.classList.remove("hidden"); $("cheer").classList.remove("hidden");
+  const bits=Array.from({length:220},()=>({x:Math.random()*cv.width,y:-Math.random()*cv.height,v:3+Math.random()*4,s:6+Math.random()*7,c:`hsl(${Math.random()*360},85%,55%)`,p:Math.random()*6}));
+  const start=performance.now();
+  (function frame(t){
+    g.clearRect(0,0,cv.width,cv.height);
+    bits.forEach(b=>{ b.y+=b.v; b.p+=0.1; if(b.y>cv.height)b.y=-20; g.fillStyle=b.c; g.fillRect(b.x+Math.sin(b.p)*15,b.y,b.s,b.s*Math.abs(Math.cos(b.p))); });
+    if(t-start<6000) requestAnimationFrame(frame); else cv.classList.add("hidden");
+  })(start);
+}
+
+async function loadMine(){
+  if(!CONFIG.API_URL) return;
+  const mine=session;
+  try{
+    const j=await api({action:"mine",name:user.name,pin:user.pin});
+    if(mine!==session) return;
+    ui.forEach((c,i)=>{
+      const all=j.items.filter(x=>x.q===i+1);
+      if(all.length) markDone(i,true);
+      const f=all.filter(x=>x.feedback||x.rating).pop();
+      c.fb.classList.toggle("hidden",!f);
+      if(f) c.fb.replaceChildren(bi("b","👩‍🏫 老師的回饋","Teacher's feedback"),el("div",null,(f.rating?"⭐".repeat(f.rating)+" ":"")+f.feedback),el("span","en",f.time));
+    });
+  }catch(e){ alert("暫時無法讀取回饋。\nCould not load feedback."); }
+}
+
+/* ---------- 老師 ---------- */
+async function loadTeacher(){
+  const j=await api({action:"list",password:teacherPw});
+  rows=j.items;
+  const keep=$("filter").value;
+  $("filter").replaceChildren(new Option("全部學生 All students",""));
+  const seen=new Map(); rows.forEach(r=>seen.set(r.student,r.name+"（"+r.student.slice(0,4)+"）"));
+  seen.forEach((label,key)=>$("filter").add(new Option(label,key)));
+  $("filter").value=seen.has(keep)?keep:"";
+  renderTeacher();
+}
+function renderTeacher(){
+  const who=$("filter").value;
+  $("list").replaceChildren();
+  const shown=rows.filter(r=>!who||r.student===who).reverse();
+  if(!shown.length) $("list").appendChild(bi("div","還沒有錄音。","No recordings yet.","box"));
+  shown.forEach(r=>{
+    const card=el("article","box"+(r.feedback||r.rating?" done":""));
+    card.appendChild(el("h3",null,`${r.name}｜第${r.q}題｜${r.time}`));
+    card.appendChild(el("div",null,"參考答案："+Q[r.q-1].ans));
+    card.appendChild(el("div",null,"電腦聽到："+(r.text||"（無）")+"　分數："+(r.score===""?"（無）":r.score)));
+    const a=el("audio","hidden"); a.controls=true;
+    const get=button("▶️ 聽錄音","Listen",async()=>{
+      get.disabled=true;
+      try{ const j=await api({action:"audio",password:teacherPw,id:r.id}); a.src=`data:${j.mime};base64,${j.audio}`; a.className=""; get.classList.add("hidden"); a.play().catch(()=>{}); }
+      catch(e){ get.disabled=false; alert("讀取失敗 Failed to load"); }
+    });
+    const rating=el("select");
+    ["不評星 No stars","⭐","⭐⭐","⭐⭐⭐","⭐⭐⭐⭐","⭐⭐⭐⭐⭐"].forEach((t,n)=>rating.add(new Option(t,n)));
+    rating.value=r.rating||0;
+    const note=el("textarea"); note.rows=3; note.value=r.feedback; note.placeholder="給學生的回饋（建議中英文）Feedback for the student";
+    const save=button("💾 儲存回饋","Save feedback",async()=>{
+      save.disabled=true;
+      try{ await api({action:"feedback",password:teacherPw,id:r.id,feedback:note.value,rating:Number(rating.value)}); r.feedback=note.value; r.rating=Number(rating.value); card.classList.add("done"); setBi(save,"✅ 已儲存","Saved"); }
+      catch(e){ alert("儲存失敗 Save failed"); }
+      save.disabled=false;
+    },"main");
+    card.append(get,a,rating,note,save);
+    $("list").appendChild(card);
+  });
+}
+
+/* ---------- 事件 ---------- */
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+$("home").onclick=()=>{
+  session++;
+  ui.forEach(c=>{ if(c.recorder&&c.recorder.state==="recording") c.recorder.stop(); c.audio.pause(); });
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  user=null; teacherPw=""; rows=[]; $("list").replaceChildren(); $("sForm").reset(); $("tForm").reset();
+  $("cheer").classList.add("hidden"); show("landing");
+};
+$("sForm").onsubmit=e=>{
+  e.preventDefault();
+  const name=$("name").value.trim(); if(!name) return;
+  user={name,pin:$("pin").value}; session++;
+  build(); setBi($("hello"),`${name}，你好！加油！`,`Hi ${name}! You can do it!`);
+  show("practice"); loadMine();
+};
+$("tForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(!CONFIG.API_URL){ alert("請先依照使用說明連接後臺。\nPlease connect the backend first."); return; }
+  teacherPw=$("tpw").value;
+  try{ await loadTeacher(); show("teacher"); }
+  catch(err){ alert("登入失敗，請檢查密碼和後臺設定。\nLogin failed. Check the password and backend setup."); }
+};
+$("tReload").onclick=()=>loadTeacher().catch(()=>alert("讀取失敗 Failed to load"));
+$("filter").onchange=renderTeacher;
+$("refresh").onclick=loadMine;
+$("sayIntro").onclick=()=>speak("intro",INTRO,0.85);
+$("closeCheer").onclick=()=>$("cheer").classList.add("hidden");
+if(!CONFIG.API_URL) $("demo").classList.remove("hidden");
+</script>
+</body>
+</html>
