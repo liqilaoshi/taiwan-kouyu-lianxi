@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我要租房子｜口語練習</title>
+<style>
+:root{--ink:#26302b;--mut:#66736b;--bg:#f7f4ec;--line:#e0dccd;--g:#2f7d6b;--gl:#e3f0ec;--r:#c8452f;--y:#fff3cf;--b:#2f6da3;--bl:#e4eff9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:1100px;margin:auto;padding:14px}
+h1,h2,h3{margin:.3em 0;line-height:1.35}
+h1{font-size:1.5rem}
+.en{display:block;color:var(--mut);font-size:.8em;font-weight:normal}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.grid .box{margin:0}
+button{font:inherit;line-height:1.3;border:0;border-radius:12px;padding:9px 14px;background:#e9eee0;color:var(--ink);cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button .en{color:inherit;opacity:.8}
+.main{background:var(--g);color:#fff}
+.rec{background:var(--r);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid #c5ccb8;border-radius:10px;background:#fff}
+.note{background:var(--y);border-radius:10px;padding:8px 12px;margin:8px 0}
+.help{border-left:4px solid var(--g);padding:8px 12px;background:#f1f7f3;border-radius:0 10px 10px 0;margin:8px 0}
+.hidden{display:none!important}
+.done{border:2px solid var(--g)}
+audio{width:100%}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tabs button{flex:1 1 150px;background:#fff;border:1px solid var(--line)}
+.tabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
+/* page 1 */
+.dlg{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.dlg{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:start}.imgcol{position:sticky;top:64px}}
+.imgcol img{width:100%;height:auto;max-height:calc(100vh - 90px);object-fit:contain;display:block;border-radius:12px}
+.ph{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px dashed #b9c4b0;border-radius:12px;color:var(--mut);padding:10px}
+.line{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;margin:7px 0;border-left:5px solid}
+.line.stu{background:var(--gl);border-color:var(--g)}
+.line.ll{background:var(--bl);border-color:var(--b)}
+.line.now{outline:3px solid #e8a317}
+.who{font-weight:700;min-width:3.2em}
+.line .t{flex:1;font-size:1.1rem}
+.py{color:#8a5a00;font-size:.85em}
+.line button{padding:6px 10px;flex:none}
+/* quiz */
+.opt{display:block;width:100%;text-align:left;margin:6px 0;background:#f4f6ee;border:1px solid var(--line)}
+.opt.ok{background:#dff1e0;border-color:#3a9a4a}
+.opt.no{background:#fbe1dc;border-color:var(--r)}
+/* vocab */
+.vg{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.vc{text-align:left;background:#f7f9f1;border:1px solid var(--line);padding:8px 10px}
+.vc b{font-size:1.25rem}
+.vc small{color:var(--mut)}
+/* pad */
+.padwrap{position:relative;width:100%;max-width:560px}
+#pad{display:block;width:100%;aspect-ratio:2/1;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;border:2px dashed #b9c4b0;border-radius:14px;background:#fffef8 linear-gradient(transparent calc(50% - 1px),#e4dfc8 calc(50% - 1px),#e4dfc8 calc(50% + 1px),transparent calc(50% + 1px))}
+.sw{width:30px;height:30px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #aaa}
+.sw.on{box-shadow:0 0 0 3px var(--g)}
+.big{font-size:2.2rem;font-weight:700}
+/* sentence */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:#fff;min-width:48px}
+.chips button.on{background:var(--g);color:#fff}
+.tgt{font-size:1.5rem;line-height:1.7;letter-spacing:.05em}
+.tgt .ok{color:#237a3b}
+.tgt .miss{color:var(--r);text-decoration:underline wavy}
+.recbtn{width:100%;font-size:1.15rem;padding:14px}
+.live{min-height:3em;background:#f6f6f0;border-radius:10px;padding:8px 12px;color:#555}
+.modal{position:fixed;inset:0;background:#0006;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal .box{max-width:640px;width:100%;max-height:85vh;overflow:auto;margin:0}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <h1>我要租房子<span class="en">Lesson 11 · I Would Like to Rent a Place · 口語練習 Speaking Practice</span></h1>
+  <div class="row">
+    <button id="fbBtn" class="hidden">📬 老師的回饋<span class="en">Teacher feedback</span></button>
+    <button id="home">🏠 首頁<span class="en">Home</span></button>
+  </div>
+</header>
+<div id="demo" class="note hidden">⚠️ 示範模式：錄音、答題和手寫都不會傳給老師。<span class="en">Demo mode: nothing is sent to the teacher.</span></div>
+
+<section id="landing" class="grid">
+  <div class="box"><h2>🧑‍🎓 學生入口<span class="en">Student entrance</span></h2><button class="main" data-go="sLogin">我是學生<span class="en">I am a student</span></button></div>
+  <div class="box"><h2>👩‍🏫 老師入口<span class="en">Teacher entrance</span></h2><button class="main" data-go="tLogin">我是老師<span class="en">I am a teacher</span></button></div>
+</section>
+
+<section id="sLogin" class="box hidden">
+  <form id="sForm">
+    <label>你的姓名<span class="en">Your name</span><input id="name" maxlength="30" required></label>
+    <label>四個數字的密碼（自己設定，下次用同一個）<span class="en">4-digit PIN (choose one and use it again next time)</span><input id="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required></label>
+    <p class="note">🎙️ 你的答題、手寫和錄音會傳給老師。<span class="en">Your answers, handwriting and recordings will be sent to your teacher.</span></p>
+    <button class="main">開始練習<span class="en">Start</span></button>
+  </form>
+</section>
+
+<section id="app" class="hidden">
+  <div class="tabs" id="tabs"></div>
+  <h2 id="hello"></h2>
+
+  <!-- 第一頁 -->
+  <section id="p1" class="pg">
+    <div class="box">
+      <h3>第一頁：看圖聽對話<span class="en">Page 1 · Look and listen to the dialogue</span></h3>
+      <div class="row">
+        <button class="main" id="playAll">▶️ 播放完整對話<span class="en">Play the whole dialogue</span></button>
+        <button id="pyBtn">🔤 顯示拼音和英文<span class="en">Show pinyin and English</span></button>
+      </div>
+    </div>
+    <div class="dlg">
+      <div class="imgcol box" id="imgcol"></div>
+      <div class="box" id="dlgList"></div>
+    </div>
+  </section>
+
+  <!-- 第二頁 -->
+  <section id="p2" class="pg hidden">
+    <div class="box">
+      <h3>第二頁：聽力理解<span class="en">Page 2 · Listening comprehension</span></h3>
+      <p>先回到第一頁聽對話，再回答問題。每題只能選一次。<span class="en">Listen to the dialogue on Page 1 first, then answer. You can choose only once per question.</span></p>
+      <b id="qScore"></b>
+    </div>
+    <div id="quiz"></div>
+  </section>
+
+  <!-- 第三頁 -->
+  <section id="p3" class="pg hidden">
+    <div class="box">
+      <h3>第三頁：生詞與聽寫<span class="en">Page 3 · Vocabulary and dictation</span></h3>
+      <p>點一點生詞，聽台灣口音的發音。<span class="en">Tap a word to hear it.</span></p>
+      <div class="vg" id="vocab"></div>
+    </div>
+    <div class="box">
+      <h3>✍️ 聽寫：聽一聽，在下面寫出來（15 秒）<span class="en">Dictation: listen and write the word below (15 seconds)</span></h3>
+      <div class="row">
+        <button class="main" id="dStart">🔊 聽詞語，開始<span class="en">Listen and start</span></button>
+        <button id="dAgain" disabled>🔁 再聽一次<span class="en">Hear again</span></button>
+        <b>⏱ <span id="dLeft">15</span><span class="en">seconds left</span></b>
+      </div>
+      <div class="row" id="colors"></div>
+      <div class="padwrap"><canvas id="pad"></canvas></div>
+      <div class="row">
+        <button id="undo">↩️ 上一筆<span class="en">Undo</span></button>
+        <button id="clear">🗑️ 清除<span class="en">Clear</span></button>
+        <button class="main" id="dDone" disabled>✅ 寫完了，看答案<span class="en">Done — show the answer</span></button>
+      </div>
+      <p class="note">手寫板、電子筆或手指都可以寫。時間到會自動送出給老師。<span class="en">You can write with a drawing tablet, a stylus or your finger. Your writing is sent to your teacher when time is up.</span></p>
+      <div id="dAns" class="help hidden"></div>
+      <div id="dStat"></div>
+    </div>
+  </section>
+
+  <!-- 第四頁 -->
+  <section id="p4" class="pg hidden">
+    <div class="box">
+      <h3>第四頁：朗讀與錄音<span class="en">Page 4 · Read aloud and record</span></h3>
+      <ol>
+        <li>選一個句子，先聽示範。<span class="en">Choose a sentence and listen to the model.</span></li>
+        <li>按「開始錄音」，把<b>整個句子</b>說完，再按「停止錄音」。<span class="en">Press Start, say the WHOLE sentence, then press Stop.</span></li>
+        <li>看分數、聽回放。可以再錄一次！<span class="en">Check your score, play it back, and try again if you like!</span></li>
+      </ol>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="grid">
+      <div class="box">
+        <div class="tgt" id="tgt"></div>
+        <div class="py" id="tgtPy"></div>
+        <div class="en" id="tgtEn"></div>
+        <div class="row">
+          <button id="sayS">🔊 聽示範<span class="en">Model</span></button>
+          <button id="sayS2">🐢 慢速<span class="en">Slow</span></button>
+        </div>
+      </div>
+      <div class="box">
+        <button class="rec recbtn" id="recBtn"></button>
+        <p id="recTime" class="en"></p>
+        <div class="live" id="live"></div>
+        <audio id="player" controls class="hidden"></audio>
+        <div id="sScore"></div>
+        <div id="sStat"></div>
+        <div class="row"><button id="retry" class="hidden">📤 重新傳送<span class="en">Resend</span></button><button id="scoreBtn" class="main hidden"></button></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<section id="tLogin" class="box hidden">
+  <form id="tForm">
+    <label>老師密碼<span class="en">Teacher password</span><input id="tpw" type="password" required></label>
+    <button class="main">登入<span class="en">Log in</span></button>
+  </form>
+</section>
+
+<section id="teacher" class="hidden">
+  <div class="box">
+    <div class="row"><button id="tReload">🔄 重新整理<span class="en">Reload</span></button></div>
+    <div class="grid">
+      <label>學生<span class="en">Student</span><select id="fStu"></select></label>
+      <label>項目<span class="en">Type</span>
+        <select id="fKind"><option value="">全部 All</option><option value="quiz">第二頁 答題 Quiz</option><option value="write">第三頁 手寫 Handwriting</option><option value="rec">第四頁 錄音 Recordings</option></select>
+      </label>
+    </div>
+  </div>
+  <div id="list"></div>
+</section>
+</main>
+
+<div id="fbPanel" class="modal hidden"><div class="box"><h3>📬 老師的回饋<span class="en">Teacher feedback</span></h3><div id="fbList"></div><button class="main" id="fbClose">關閉<span class="en">Close</span></button></div></div>
+
+<script>
+/* ===== 老師只需要改這裡 ===== */
+const CONFIG = {
+  API_URL: "https://script.google.com/macros/s/AKfycbzq7yUEyJaelGJO2xjYSgkbulU4E2oOGwIRQUCtj7G56CgeeJLOkn1jpgLy0TTRKakz/exec",           // 貼上 Google Apps Script 的網址（結尾是 /exec）
+  IMAGE: "https://iili.io/p7Pgcvaz.png"    // 課文插圖的檔名（找到「請替換.jpg」，換成您的圖片檔名）
+};
+/* =========================== */
+
+/* 課文：每一句的 audio 都是「請替換.mp3」。換成您的音檔檔名即可；沒換的句子會用台灣口音的電腦語音。 */
+const DIALOGUE = [
+ {who:"如玉", zh:"林先生，你好，我是白如玉，來看房子。", py:"Lín xiānshēng, nǐ hǎo, wǒ shì Bái Rúyù, lái kàn fángzi.", en:"Mr. Lin, hello. I'm Bai Ruyu. I've come to see the apartment.", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-F1.mp3"},
+ {who:"房東", zh:"白小姐，妳好，請進。", py:"Bái xiǎojiě, nǐ hǎo, qǐng jìn.", en:"Ms. Bai, hello. Please come in.", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-M2-1.mp3"},
+ {who:"房東", zh:"這裡是客廳，廚房在左邊，右邊有浴室。", py:"Zhèlǐ shì kètīng, chúfáng zài zuǒbiān, yòubiān yǒu yùshì.", en:"This is the living room. The kitchen is on the left and there is a bathroom on the right.", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-M1.mp3"},
+ {who:"如玉", zh:"房子很不錯。", py:"Fángzi hěn búcuò.", en:"The place is quite nice.", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-F2.mp3"},
+ {who:"房東", zh:"這裡很方便，附近有超市和捷運站，走路五分鐘就到了。", py:"Zhèlǐ hěn fāngbiàn, fùjìn yǒu chāoshì hé jiéyùnzhàn, zǒulù wǔ fēnzhōng jiù dào le.", en:"It is very convenient here. There is a supermarket and an MRT station nearby, only a five-minute walk.", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-M2.mp3"},
+ {who:"如玉", zh:"現在有人住嗎？", py:"Xiànzài yǒu rén zhù ma?", en:"Is anyone living here now?", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-F3.mp3"},
+ {who:"房東", zh:"有。還有兩間空房間，一間是套房，一間不是。", py:"Yǒu. Hái yǒu liǎng jiān kōng fángjiān, yì jiān shì tàofáng, yì jiān bú shì.", en:"Yes. There are also two vacant rooms. One is a suite and one is not.", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-M3.mp3"},
+ {who:"如玉", zh:"我想看套房。房間裡面可以上網嗎？", py:"Wǒ xiǎng kàn tàofáng. Fángjiān lǐmiàn kěyǐ shàngwǎng ma?", en:"I'd like to see the suite. Can I get online in the room?", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-F4.mp3"},
+ {who:"房東", zh:"可以。妳覺得這間房間怎麼樣？妳想租嗎？", py:"Kěyǐ. Nǐ juéde zhè jiān fángjiān zěnmeyàng? Nǐ xiǎng zū ma?", en:"Yes. What do you think of this room? Would you like to rent it?", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-M4.mp3"},
+ {who:"如玉", zh:"我回去想想，再打電話給你。", py:"Wǒ huíqù xiǎngxiang, zài dǎ diànhuà gěi nǐ.", en:"Let me go back and think about it. Then I'll call you.", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-F5.mp3"}
+];
+
+/* 第二頁題目（老師可自行修改）a = 正確選項的位置，0 是第一個 */
+const QUIZ = [
+ {q:"如玉來做什麼？", qe:"Why did Ruyu come?", o:[["看房子","To see the apartment"],["買房子","To buy a house"],["找朋友","To find a friend"]], a:0},
+ {q:"廚房在哪裡？", qe:"Where is the kitchen?", o:[["在左邊","On the left"],["在右邊","On the right"],["在浴室裡面","Inside the bathroom"]], a:0},
+ {q:"從房子走路到超市和捷運站要多久？", qe:"How long is the walk to the supermarket and the MRT station?", o:[["三分鐘","3 minutes"],["五分鐘","5 minutes"],["十五分鐘","15 minutes"]], a:1},
+ {q:"現在還有幾間空房間？", qe:"How many vacant rooms are there?", o:[["一間","One"],["兩間","Two"],["三間","Three"]], a:1},
+ {q:"如玉最後怎麼說？", qe:"What did Ruyu say at the end?", o:[["她馬上租","She will rent it right away"],["她回去想想，再打電話","She will think about it and call back"],["她不想租","She does not want to rent it"]], a:1}
+];
+
+const VOCAB = [
+ ["租","zū","ㄗㄨ","(V)","to rent"],["房東","fángdōng","ㄈㄤˊ ㄉㄨㄥ","(N)","landlord"],["客廳","kètīng","ㄎㄜˋ ㄊㄧㄥ","(N)","living room"],
+ ["廚房","chúfáng","ㄔㄨˊ ㄈㄤˊ","(N)","kitchen"],["左邊","zuǒbiān","ㄗㄨㄛˇ ㄅㄧㄢ","(N)","left (side)"],["右邊","yòubiān","ㄧㄡˋ ㄅㄧㄢ","(N)","right (side)"],
+ ["浴室","yùshì","ㄩˋ ㄕˋ","(N)","bathroom"],["超市","chāoshì","ㄔㄠ ㄕˋ","(N)","supermarket"],["走路","zǒulù","ㄗㄡˇ ㄌㄨˋ","(V-sep)","to walk"],
+ ["分鐘","fēnzhōng","ㄈㄣ ㄓㄨㄥ","(M)","measure word for minutes"],["就","jiù","ㄐㄧㄡˋ","(Adv)","only, merely"],["到","dào","ㄉㄠˋ","(Vp)","arrive"],
+ ["間","jiān","ㄐㄧㄢ","(M)","measure word for houses, rooms, etc."],["空","kōng","ㄎㄨㄥ","(Vs)","vacant, empty"],["房間","fángjiān","ㄈㄤˊ ㄐㄧㄢ","(N)","room"],
+ ["套房","tàofáng","ㄊㄠˋ ㄈㄤˊ","(N)","suite"],["回去","huíqù","ㄏㄨㄟˊ ㄑㄩˋ","(Vi)","to go back, to return"],["想","xiǎng","ㄒㄧㄤˇ","(V)","to think"],
+ ["再","zài","ㄗㄞˋ","(Adv)","and then"],["電話","diànhuà","ㄉㄧㄢˋ ㄏㄨㄚˋ","(N)","telephone"],["給","gěi","ㄍㄟˇ","(Prep)","to"],
+ ["林","Lín","ㄌㄧㄣˊ","(Name)","Chinese last name, common in Taiwan"],["打電話","dǎ diànhuà","ㄉㄚˇ ㄉㄧㄢˋ ㄏㄨㄚˋ","(Phrase)","to make a phone call"]
+].map(a=>({w:a[0],py:a[1],zy:a[2],pos:a[3],en:a[4]}));
+
+const SENT = [
+ {zh:DIALOGUE[0].zh, py:DIALOGUE[0].py, en:DIALOGUE[0].en},
+ {zh:DIALOGUE[2].zh, py:DIALOGUE[2].py, en:DIALOGUE[2].en},
+ {zh:DIALOGUE[4].zh, py:DIALOGUE[4].py, en:DIALOGUE[4].en},
+ {zh:"還有兩間空房間，一間是套房，一間不是。", py:"Hái yǒu liǎng jiān kōng fángjiān, yì jiān shì tàofáng, yì jiān bú shì.", en:"There are also two vacant rooms. One is a suite and one is not."},
+ {zh:DIALOGUE[7].zh, py:DIALOGUE[7].py, en:DIALOGUE[7].en},
+ {zh:DIALOGUE[9].zh, py:DIALOGUE[9].py, en:DIALOGUE[9].en}
+];
+
+const $ = id => document.getElementById(id);
+const el = (t,c,x) => { const e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e; };
+const bi = (t,zh,en,c) => { const e=el(t,c,zh); e.appendChild(el("span","en",en)); return e; };
+const setBi = (e,zh,en) => { e.textContent=zh; e.appendChild(el("span","en",en)); };
+const btn = (zh,en,fn,c) => { const b=bi("button",zh,en,c); b.type="button"; b.onclick=fn; return b; };
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+const uid = () => Date.now()+"-"+Math.random().toString(36).slice(2,8);
+
+let user=null, session=0, teacherPw="", rows=[];
+const sent = {rec:new Set(), write:new Set()};
+
+function show(id){ ["landing","sLogin","app","tLogin","teacher"].forEach(s=>$(s).classList.toggle("hidden",s!==id)); $("fbBtn").classList.toggle("hidden",id!=="app"); }
+async function api(data){
+  const r=await fetch(CONFIG.API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+  const j=await r.json(); if(!j.ok) throw new Error(j.error||"error"); return j;
+}
+const toBase64 = b => new Promise((res,rej)=>{ const f=new FileReader(); f.onload=()=>res(f.result.split(",")[1]); f.onerror=rej; f.readAsDataURL(b); });
+const payload = f => Object.assign({action:"save",name:user.name,pin:user.pin,id:uid()},f);
+async function sendPayload(p){ if(!CONFIG.API_URL) return "demo"; await api(p); return "ok"; }
+/* 傳送並在 statusEl 顯示結果；失敗時出現「重新傳送」 */
+async function trySend(p,statusEl,retryBtn,onOk){
+  const mine=session;
+  if(retryBtn) retryBtn.classList.add("hidden");
+  setBi(statusEl,"⏳ 傳送中…請不要關閉網頁","Sending… please keep this page open");
+  try{
+    const r=await sendPayload(p);
+    if(mine!==session) return;
+    setBi(statusEl, r==="demo"?"✅ 已完成（示範模式，沒有傳送）":"✅ 已傳給老師", r==="demo"?"Done (demo mode, not sent)":"Sent to your teacher");
+    onOk&&onOk();
+  }catch(e){
+    if(mine!==session) return;
+    setBi(statusEl,"❌ 傳送失敗，請按「重新傳送」","Not sent. Press Resend.");
+    if(retryBtn){ retryBtn.classList.remove("hidden"); retryBtn.onclick=()=>trySend(p,statusEl,retryBtn,onOk); }
+  }
+}
+
+/* ---------- 台灣口音語音：只使用 zh-TW，絕不退回其他口音 ---------- */
+function twVoice(){
+  if(!window.speechSynthesis) return null;
+  const list=speechSynthesis.getVoices().filter(v=>/^(zh|cmn)(-hant)?-tw/i.test(v.lang.replace(/_/g,"-")));
+  return list.find(v=>/natural|hsiao|google|mei-?jia|美佳/i.test(v.name)) || list[0] || null;
+}
+if(window.speechSynthesis){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=()=>{}; }
+let warned=false, curAudio=null, playToken=0;
+function stopAllSound(){
+  playToken++;
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  if(curAudio){ const r=curAudio._res; curAudio.pause(); curAudio=null; r&&r(false); }
+}
+function tts(text,rate,pitch,quiet){
+  return new Promise(res=>{
+    const v=twVoice();
+    if(!v){ if(!quiet&&!warned){ warned=true; alert("這個裝置沒有台灣中文語音。請換用電腦版 Edge 或 Chrome，或在裝置設定中下載「中文（台灣）」語音。\n\nNo Taiwan Mandarin voice found. Try Edge or Chrome on a computer, or download the Chinese (Taiwan) voice in your device settings."); } return res(); }
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text.replace(/妳/g,"你"));
+    u.voice=v; u.lang="zh-TW"; u.rate=rate||0.9; u.pitch=pitch||1;
+    u.onend=u.onerror=()=>res();
+    speechSynthesis.speak(u);
+  });
+}
+function playFile(src){
+  return new Promise(res=>{
+    const a=new Audio(encodeURI(src)); a._res=res; curAudio=a;
+    a.onended=()=>res(true); a.onerror=()=>res(false);
+    a.play().catch(()=>res(false));
+  });
+}
+async function say(text,rate,quiet){ stopAllSound(); const my=playToken; await tts(text,rate,1,quiet); return my===playToken; }
+
+/* ---------- 第一頁 ---------- */
+let showPy=false, playingAll=false, allRun=0;
+function buildP1(){
+  const col=$("imgcol"); col.replaceChildren();
+  const img=el("img"); img.alt="第十一課對話插圖 Lesson 11 dialogue picture"; img.src=encodeURI(CONFIG.IMAGE);
+  const ph=bi("div","請放上課文插圖："+CONFIG.IMAGE,"Please add the lesson picture: "+CONFIG.IMAGE,"ph"); ph.classList.add("hidden");
+  img.onerror=()=>{ img.classList.add("hidden"); ph.classList.remove("hidden"); };
+  col.append(img,ph);
+  const list=$("dlgList"); list.replaceChildren();
+  DIALOGUE.forEach((L,i)=>{
+    const d=el("div","line "+(L.who==="房東"?"ll":"stu")); d.id="ln"+i;
+    d.appendChild(el("span","who",L.who));
+    const t=el("div","t"); t.appendChild(el("div",null,L.zh));
+    const x=el("div","x"+(showPy?"":" hidden")); x.appendChild(el("div","py",L.py)); x.appendChild(el("div","en",L.en)); t.appendChild(x);
+    d.appendChild(t); d.appendChild(btn("🔊","",()=>{ playingAll=false; allRun++; playLine(i); }));
+    list.appendChild(d);
+  });
+}
+function mark(i){ document.querySelectorAll(".line").forEach((e,k)=>e.classList.toggle("now",k===i)); }
+async function playLine(i,rate){
+  stopAllSound(); const my=playToken; mark(i);
+  const L=DIALOGUE[i]; let ok=false;
+  if(L.audio && !/請替換/.test(L.audio)) ok=await playFile(L.audio);
+  if(!ok && my===playToken) await tts(L.zh,rate||0.85,L.who==="房東"?0.9:1.1);
+  if(my===playToken) mark(-1);
+  return my===playToken;
+}
+function updPlayBtn(){ setBi($("playAll"), playingAll?"⏹️ 停止":"▶️ 播放完整對話", playingAll?"Stop":"Play the whole dialogue"); }
+async function playAll(){
+  if(playingAll){ playingAll=false; allRun++; stopAllSound(); mark(-1); updPlayBtn(); return; }
+  playingAll=true; const run=++allRun; updPlayBtn();
+  for(let i=0;i<DIALOGUE.length && playingAll && run===allRun;i++){
+    const ok=await playLine(i); if(!ok) break; await sleep(350);
+  }
+  if(run===allRun){ playingAll=false; updPlayBtn(); }
+}
+
+/* ---------- 第二頁 ---------- */
+const quizDone={};
+function buildP2(){
+  const box=$("quiz"); box.replaceChildren(); Object.keys(quizDone).forEach(k=>delete quizDone[k]); updQ();
+  QUIZ.forEach((q,qi)=>{
+    const card=el("div","box"); card.appendChild(bi("h3",`${qi+1}. ${q.q}`,q.qe));
+    card.appendChild(btn("🔊 聽問題","Listen",()=>say(q.q,0.9)));
+    const opts=[];
+    q.o.forEach((o,oi)=>{
+      const b=bi("button",`${"ABC"[oi]}) ${o[0]}`,o[1],"opt"); b.type="button"; opts.push(b);
+      b.onclick=()=>answer(qi,oi,opts,out,st);
+      card.appendChild(b);
+    });
+    const out=el("div","help hidden"), st=el("div");
+    card.append(out,st); box.appendChild(card);
+  });
+}
+function updQ(){ const n=Object.values(quizDone).filter(Boolean).length, a=Object.keys(quizDone).length; setBi($("qScore"),`答對 ${n} / ${QUIZ.length}（已作答 ${a} 題）`,`${n} correct out of ${QUIZ.length} (${a} answered)`); }
+function answer(qi,oi,opts,out,st){
+  if(qi in quizDone) return;
+  const q=QUIZ[qi], ok=oi===q.a; quizDone[qi]=ok; updQ();
+  opts.forEach((b,i)=>{ b.disabled=true; if(i===q.a) b.classList.add("ok"); else if(i===oi) b.classList.add("no"); });
+  out.classList.remove("hidden");
+  out.replaceChildren(ok?bi("b","✅ 答對了！太棒了！","Correct! Great job!"):bi("b","❌ 沒關係，再想一想。","That's OK. Think again!"));
+  out.appendChild(bi("div","正確答案："+"ABC"[q.a]+") "+q.o[q.a][0],"Correct answer: "+q.o[q.a][1]));
+  say(ok?"答對了！非常棒！":"沒關係，再想一想。",0.95,true);
+  trySend(payload({kind:"quiz",item:String(qi+1),text:"ABC"[oi]+") "+q.o[oi][0],score:ok?100:0}),st,null);
+}
+
+/* ---------- 第三頁：生詞 ---------- */
+function buildVocab(){
+  const g=$("vocab"); g.replaceChildren();
+  VOCAB.forEach(v=>{
+    const b=el("button","vc"); b.type="button";
+    b.appendChild(el("b",null,v.w)); b.appendChild(el("small",null,"  "+v.zy));
+    b.appendChild(el("div",null,v.py+"  "+v.pos)); b.appendChild(el("small",null,v.en));
+    b.onclick=()=>say(v.w,0.8);
+    g.appendChild(b);
+  });
+}
+
+/* ---------- 第三頁：手寫板（支援手寫板電子筆、手寫筆、滑鼠和手指） ---------- */
+const pad={cv:null,ctx:null,strokes:[],cur:null,color:"#1d2b22",size:4,penSeen:0,dpr:1,raf:0,ready:false};
+const COLORS=["#1d2b22","#c8452f","#2f6da3"];
+function padSize(){
+  const cv=pad.cv, r=cv.getBoundingClientRect(); if(!r.width) return;
+  pad.dpr=Math.min(window.devicePixelRatio||1,3);
+  const w=Math.round(r.width*pad.dpr), h=Math.round(r.height*pad.dpr);
+  if(cv.width!==w||cv.height!==h){ cv.width=w; cv.height=h; }
+  pad.ctx=cv.getContext("2d"); padDraw();
+}
+/* 座標都存成 0~1 的比例，所以視窗大小改變時，字不會跑掉 */
+function drawStroke(c,s,W,H,k){
+  const P=s.pts; c.strokeStyle=s.color; c.fillStyle=s.color; c.lineWidth=s.size*k; c.lineCap="round"; c.lineJoin="round";
+  if(P.length===1){ c.beginPath(); c.arc(P[0].x*W,P[0].y*H,s.size*k/2,0,Math.PI*2); c.fill(); return; }
+  c.beginPath(); c.moveTo(P[0].x*W,P[0].y*H);
+  for(let i=1;i<P.length-1;i++){ c.quadraticCurveTo(P[i].x*W,P[i].y*H,(P[i].x+P[i+1].x)/2*W,(P[i].y+P[i+1].y)/2*H); }
+  const L=P[P.length-1]; c.lineTo(L.x*W,L.y*H); c.stroke();
+}
+function padDraw(){
+  pad.raf=0; if(!pad.ctx) return;
+  const cv=pad.cv; pad.ctx.clearRect(0,0,cv.width,cv.height);
+  pad.strokes.forEach(s=>drawStroke(pad.ctx,s,cv.width,cv.height,pad.dpr));
+}
+function padSchedule(){ if(!pad.raf) pad.raf=requestAnimationFrame(padDraw); }
+function padPoint(e){ const r=pad.cv.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width, y:(e.clientY-r.top)/r.height}; }
+function padExport(){
+  const W=600, H=Math.round(W*pad.cv.height/pad.cv.width), c=document.createElement("canvas"); c.width=W; c.height=H;
+  const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,W,H);
+  pad.strokes.forEach(s=>drawStroke(x,s,W,H,W/pad.cv.getBoundingClientRect().width));
+  return c.toDataURL("image/png").split(",")[1];
+}
+function initPad(){
+  if(pad.ready){ padSize(); return; }
+  pad.ready=true; const cv=pad.cv=$("pad");
+  cv.addEventListener("pointerdown",e=>{
+    if(e.pointerType==="pen") pad.penSeen=Date.now();
+    if(e.pointerType==="touch" && Date.now()-pad.penSeen<1500) return;   // 手掌誤觸不算
+    if(e.pointerType==="mouse" && e.button!==0) return;
+    e.preventDefault(); try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+    pad.cur={color:pad.color,size:pad.size,pts:[padPoint(e)],pid:e.pointerId};
+    pad.strokes.push(pad.cur); padSchedule();
+  });
+  cv.addEventListener("pointermove",e=>{
+    if(e.pointerType==="pen") pad.penSeen=Date.now();
+    if(!pad.cur||e.pointerId!==pad.cur.pid) return;
+    e.preventDefault();
+    const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+    (evs.length?evs:[e]).forEach(ev=>pad.cur.pts.push(padPoint(ev)));
+    padSchedule();
+  });
+  const end=e=>{ if(pad.cur&&e.pointerId===pad.cur.pid){ pad.cur=null; padSchedule(); } };
+  cv.addEventListener("pointerup",end); cv.addEventListener("pointercancel",end); cv.addEventListener("lostpointercapture",end);
+  cv.addEventListener("contextmenu",e=>e.preventDefault());
+  cv.addEventListener("touchstart",e=>e.preventDefault(),{passive:false});
+  window.addEventListener("resize",padSize);
+  COLORS.forEach((c,i)=>{ const b=el("button","sw"+(i?"":" on")); b.type="button"; b.style.background=c; b.setAttribute("aria-label",c);
+    b.onclick=()=>{ pad.color=c; document.querySelectorAll(".sw").forEach(x=>x.classList.toggle("on",x===b)); }; $("colors").appendChild(b); });
+  const sz=el("select"); [["細 Thin",3],["中 Medium",5],["粗 Thick",8]].forEach(o=>sz.add(new Option(o[0],o[1]))); sz.value=4; sz.value="5"; pad.size=5; sz.style.width="auto";
+  sz.onchange=()=>pad.size=Number(sz.value); $("colors").appendChild(sz);
+  $("undo").onclick=()=>{ pad.strokes.pop(); padSchedule(); };
+  $("clear").onclick=()=>{ pad.strokes=[]; padSchedule(); };
+  padSize();
+}
+
+/* ---------- 第三頁：聽寫 ---------- */
+const dict={bag:[],word:null,active:false,timer:null,left:15};
+function nextWord(){ if(!dict.bag.length) dict.bag=VOCAB.map((_,i)=>i).sort(()=>Math.random()-.5); return VOCAB[dict.bag.pop()]; }
+function startDict(){
+  clearInterval(dict.timer);
+  dict.word=nextWord(); dict.active=true; dict.left=15;
+  pad.strokes=[]; padSchedule(); $("dAns").classList.add("hidden"); $("dStat").replaceChildren();
+  $("dLeft").textContent=15; $("dDone").disabled=false; $("dAgain").disabled=false;
+  say(dict.word.w,0.7);
+  dict.timer=setInterval(()=>{ dict.left--; $("dLeft").textContent=Math.max(0,dict.left); if(dict.left<=0) finishDict(); },1000);
+}
+function finishDict(){
+  if(!dict.active) return; dict.active=false; clearInterval(dict.timer); $("dDone").disabled=true;
+  const w=dict.word, a=$("dAns"); a.classList.remove("hidden"); a.replaceChildren();
+  a.appendChild(bi("b","答案："+w.w+"　"+w.zy,w.py+" "+w.pos+" "+w.en));
+  const st=$("dStat"); st.replaceChildren();
+  if(!pad.strokes.length){ st.appendChild(bi("div","你還沒有寫字，這一題沒有送出。","You didn't write anything, so nothing was sent.","note")); return; }
+  const img=padExport(), s=el("div"), rb=btn("📤 重新傳送","Resend",()=>{},"hidden");
+  st.append(s,rb);
+  trySend(payload({kind:"write",item:w.w,mime:"image/png",file:img}),s,rb,()=>sent.write.add(w.w));
+}
+
+/* ---------- 第四頁：錄音與智能評分 ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+/* 手機上「錄音」和「語音辨識」會搶麥克風，所以分開做 */
+const separate=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const SIMP={}; (function(){ const a="来这里厅厨边错运钟现吗还两间网觉么样话给请进", b="來這裡廳廚邊錯運鐘現嗎還兩間網覺麼樣話給請進"; for(let i=0;i<a.length;i++) SIMP[a[i]]=b[i]; })();
+function norm(s){
+  let t=""; for(const ch of String(s||"")) t+=SIMP[ch]||ch;
+  return t.replace(/[0-9]/g,d=>"〇一二三四五六七八九"[d]).replace(/妳/g,"你").replace(/她/g,"他").replace(/臺/g,"台").replace(/裏/g,"裡").replace(/兩/g,"二").replace(/[^\u4e00-\u9fff〇]/g,"");
+}
+function lcsAlign(t,s){
+  const m=t.length,n=s.length, dp=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++) dp[i][j]=t[i-1]===s[j-1]?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
+  const hit=new Array(m).fill(false); let i=m,j=n;
+  while(i>0&&j>0){ if(t[i-1]===s[j-1]){hit[i-1]=true;i--;j--;} else if(dp[i-1][j]>=dp[i][j-1]) i--; else j--; }
+  return {hit,lcs:dp[m][n]};
+}
+function gradeSentence(i,said){
+  const t=norm(SENT[i].zh), s=norm(said); if(!s) return null;
+  const a=lcsAlign(t,s); return {score:Math.round(100*a.lcs/Math.max(t.length,s.length)),hit:a.hit};
+}
+/* 語音辨識：自動接力，說話中間停頓也不會中斷 */
+function listen(onUpdate){
+  if(!SR) return null;
+  let fin="",interim="",active=true,dead=false,r,quick=0,t0=0,endRes; const ended=new Promise(res=>endRes=res);
+  function begin(){
+    t0=Date.now(); r=new SR(); r.lang="zh-TW"; r.continuous=true; r.interimResults=true;
+    r.onresult=e=>{ let im=""; for(let i=e.resultIndex;i<e.results.length;i++){ const t=e.results[i][0].transcript; if(e.results[i].isFinal) fin+=t; else im+=t; } interim=im; onUpdate&&onUpdate(fin+interim); };
+    r.onerror=e=>{ if(["not-allowed","service-not-allowed","audio-capture"].includes(e.error)) dead=true; };
+    r.onend=()=>{
+      fin+=interim; interim="";
+      quick = Date.now()-t0<500 ? quick+1 : 0; if(quick>6) dead=true;
+      if(active&&!dead) setTimeout(()=>{ if(active){ try{begin();}catch(_){ dead=true; endRes(); } } },120); else endRes();
+    };
+    try{ r.start(); }catch(_){ dead=true; endRes(); }
+  }
+  begin();
+  return {stop(){ active=false; try{r.stop();}catch(_){} setTimeout(()=>{ try{r.abort();}catch(_){} endRes(); },1500); return ended.then(()=>fin+interim); }};
+}
+const S=[]; let curS=0;
+const rec={state:"idle"};
+function buildP4(){
+  const c=$("chips"); c.replaceChildren();
+  SENT.forEach((s,i)=>{ const b=el("button",i===curS?"on":null,(sent.rec.has(i)?"✅ ":"")+(i+1)); b.type="button"; b.onclick=()=>{ if(rec.state!=="idle") return; curS=i; buildP4(); renderSent(); }; c.appendChild(b); });
+}
+function markedTarget(zh,hit){
+  const box=document.createDocumentFragment(); let k=0;
+  for(const ch of zh){ const n=norm(ch).length; if(n===1&&hit){ box.appendChild(el("span",hit[k]?"ok":"miss",ch)); k++; } else { if(n===1)k++; box.appendChild(document.createTextNode(ch)); } }
+  return box;
+}
+function renderSent(){
+  const s=SENT[curS], st=S[curS]||{};
+  $("tgt").replaceChildren(markedTarget(s.zh,st.hit)); $("tgtPy").textContent=s.py; $("tgtEn").textContent=s.en;
+  const p=$("player"); if(st.url){ p.src=st.url; p.classList.remove("hidden"); } else { p.removeAttribute("src"); p.classList.add("hidden"); }
+  $("live").textContent=st.text?("電腦聽到 The computer heard："+st.text):"按「開始錄音」，然後說出整個句子。 Press Start, then say the whole sentence.";
+  const sc=$("sScore"); sc.replaceChildren();
+  if(st.score!=null){
+    sc.appendChild(bi("h3",(st.score>=90?"🌟🌟🌟 ":st.score>=70?"🌟🌟 ":"🌟 ")+st.score+" 分",st.score>=90?"Excellent!":st.score>=70?"Good job!":"Nice try. Try again!"));
+    sc.appendChild(bi("div","綠色是說對的字，紅色是要再練習的字。","Green = correct. Red = practice again.","note"));
+    sc.appendChild(bi("div","分數只看字詞，聲調和發音由老師來聽。","The score checks words only. Your teacher checks tones and pronunciation.","en"));
+  } else if(st.text===""&&st.url){
+    sc.appendChild(bi("div","電腦沒有聽清楚，老師還是會聽你的錄音。","The computer could not hear you clearly. Your teacher can still listen.","note"));
+  }
+  $("sStat").replaceChildren(); $("retry").classList.add("hidden");
+  const sb=$("scoreBtn"); const needScore=st.url&&st.score==null&&SR&&separate; sb.classList.toggle("hidden",!needScore);
+  if(needScore) setBi(sb,"⭐ 智能評分（再說一次）","Smart score (say it again)");
+  setRecBtn();
+}
+function setRecBtn(){
+  const b=$("recBtn"), on=rec.state!=="idle";
+  b.className="rec recbtn"; setBi(b,on?"⏹️ 停止錄音":"🎙️ 開始錄音",on?"Stop recording":"Start recording");
+  $("chips").querySelectorAll("button").forEach(x=>x.disabled=on);
+  $("scoreBtn").disabled=on;
+}
+function showLive(t){ $("live").textContent="🎤 "+(t||"正在聽…請說出整個句子 Listening… say the whole sentence"); }
+async function toggleRec(){
+  if(rec.state==="recording"){ stopRec(); return; }
+  if(rec.state==="starting"){ rec.wantStop=true; return; }
+  if(rec.state!=="idle"||scoreL) return;
+  if(!navigator.mediaDevices||!window.MediaRecorder){ alert("這個瀏覽器不能錄音，請改用 Chrome 或 Safari。\nThis browser cannot record. Please use Chrome or Safari."); return; }
+  stopAllSound();
+  const idx=curS, mine=session;
+  rec.state="starting"; rec.wantStop=false; rec.idx=idx; setRecBtn();     // 按鈕馬上變成「停止錄音」
+  showLive("");
+  let stream;
+  try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }
+  catch(e){ rec.state="idle"; setRecBtn(); alert("請允許使用麥克風。\nPlease allow microphone access."); return; }
+  if(mine!==session){ stream.getTracks().forEach(t=>t.stop()); rec.state="idle"; return; }
+  const type=["audio/webm;codecs=opus","audio/mp4","audio/webm"].find(t=>MediaRecorder.isTypeSupported(t));
+  const mr=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:48000}:{}); const chunks=[];
+  rec.mr=mr; rec.sr=separate?null:listen(showLive); rec.t0=Date.now();
+  rec.timer=setInterval(()=>{ const s=Math.floor((Date.now()-rec.t0)/1000); $("recTime").textContent="⏺ "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); if(s>=90) stopRec(); },500);
+  mr.ondataavailable=e=>chunks.push(e.data);
+  mr.onstop=async()=>{
+    clearInterval(rec.timer); $("recTime").textContent="";
+    stream.getTracks().forEach(t=>t.stop());
+    $("recBtn").disabled=true; setBi($("recBtn"),"⏳ 處理中…","Processing…");
+    const text=rec.sr?await rec.sr.stop():"";
+    rec.state="idle"; rec.sr=null; $("recBtn").disabled=false;
+    if(mine!==session) return;
+    const mime=(mr.mimeType||type||"audio/webm").split(";")[0];
+    const blob=new Blob(chunks,{type:mime});
+    const g=rec.sr===null&&!separate?gradeSentence(idx,text):null;
+    S[idx]={url:URL.createObjectURL(blob),text:text,score:g?g.score:null,hit:g?g.hit:null};
+    if(curS===idx) renderSent(); else setRecBtn();
+    const p=payload({kind:"rec",item:String(idx+1),mime,file:await toBase64(blob),text,score:g?g.score:""});
+    if(curS===idx) trySend(p,$("sStat"),$("retry"),()=>{ sent.rec.add(idx); buildP4(); }); else trySend(p,el("div"),null,()=>sent.rec.add(idx));
+  };
+  mr.start(); rec.state="recording";
+  if(rec.wantStop) stopRec();
+}
+function stopRec(){ if(rec.state==="recording"&&rec.mr&&rec.mr.state==="recording") rec.mr.stop(); }
+/* 手機：錄音後，再說一次來評分 */
+let scoreL=null;
+async function scoreAgain(){
+  const idx=curS, st=S[idx]; if(!st) return;
+  if(scoreL){ const l=scoreL; scoreL=null; setBi($("scoreBtn"),"處理中…","Processing…"); const text=await l.stop(); const g=gradeSentence(idx,text); st.text=text; st.score=g?g.score:null; st.hit=g?g.hit:null; if(!g) st.score=null; if(curS===idx) renderSent(); if(!g){ $("sScore").replaceChildren(bi("div","電腦沒有聽清楚，老師還是會聽你的錄音。","The computer could not hear you clearly. Your teacher can still listen.","note")); } return; }
+  scoreL=listen(showLive); if(!scoreL){ $("sScore").replaceChildren(bi("div","這個瀏覽器不支援智能評分，老師會聽你的錄音。","Smart scoring is not supported here. Your teacher will listen.","note")); return; }
+  setBi($("scoreBtn"),"⏹️ 說完了","I'm done"); showLive("");
+}
+
+/* ---------- 學生查看老師回饋 ---------- */
+async function showFb(){
+  const box=$("fbList"); box.replaceChildren(); $("fbPanel").classList.remove("hidden");
+  if(!CONFIG.API_URL){ box.appendChild(bi("p","示範模式沒有回饋。","No feedback in demo mode.")); return; }
+  box.appendChild(bi("p","讀取中…","Loading…"));
+  try{
+    const j=await api({action:"mine",name:user.name,pin:user.pin}); box.replaceChildren();
+    sent.rec.clear(); sent.write.clear(); j.items.forEach(x=>{ if(x.kind==="rec") sent.rec.add(Number(x.item)-1); });
+    const f=j.items.filter(x=>x.feedback||x.rating).reverse();
+    if(!f.length) box.appendChild(bi("p","老師還沒有回饋，請再等一等。","No feedback yet. Please check again later."));
+    f.forEach(x=>{
+      const c=el("div","help"), label=x.kind==="rec"?`第四頁 錄音 第${x.item}句`:`第三頁 手寫「${x.item}」`;
+      c.appendChild(el("b",null,label+"　"+(x.rating?"⭐".repeat(x.rating):""))); c.appendChild(el("div",null,x.feedback)); c.appendChild(el("span","en",x.time)); box.appendChild(c);
+    });
+  }catch(e){ box.replaceChildren(bi("p","暫時無法讀取。","Could not load.")); }
+}
+
+/* ---------- 老師 ---------- */
+async function loadTeacher(){
+  const j=await api({action:"list",password:teacherPw}); rows=j.items;
+  const keep=$("fStu").value; $("fStu").replaceChildren(new Option("全部學生 All students",""));
+  const seen=new Map(); rows.forEach(r=>seen.set(r.student,r.name+"（"+r.student.slice(1,5)+"）"));
+  seen.forEach((l,k)=>$("fStu").add(new Option(l,k))); $("fStu").value=seen.has(keep)?keep:"";
+  renderTeacher();
+}
+function feedbackControls(card,r){
+  const rating=el("select"); ["不評星 No stars","⭐","⭐⭐","⭐⭐⭐","⭐⭐⭐⭐","⭐⭐⭐⭐⭐"].forEach((t,n)=>rating.add(new Option(t,n))); rating.value=r.rating||0;
+  const note=el("textarea"); note.rows=3; note.value=r.feedback; note.placeholder="給學生的回饋（建議中英文）Feedback for the student";
+  const save=btn("💾 儲存回饋","Save feedback",async()=>{
+    save.disabled=true;
+    try{ await api({action:"feedback",password:teacherPw,id:r.id,feedback:note.value,rating:Number(rating.value)}); r.feedback=note.value; r.rating=Number(rating.value); card.classList.add("done"); setBi(save,"✅ 已儲存","Saved"); }
+    catch(e){ alert("儲存失敗 Save failed"); }
+    save.disabled=false;
+  },"main");
+  card.append(rating,note,save);
+}
+function renderTeacher(){
+  const who=$("fStu").value, kind=$("fKind").value, box=$("list"); box.replaceChildren();
+  const mineRows=rows.filter(r=>!who||r.student===who);
+  if(!kind||kind==="quiz"){
+    const by=new Map();
+    mineRows.filter(r=>r.kind==="quiz").forEach(r=>{ if(!by.has(r.student)) by.set(r.student,{name:r.name,items:new Map(),time:r.time}); const o=by.get(r.student); o.items.set(Number(r.item),r); o.time=r.time; });
+    by.forEach(o=>{
+      const card=el("article","box"); const n=[...o.items.values()].filter(r=>r.score===100).length;
+      card.appendChild(el("h3",null,`${o.name}｜第二頁 答題 Quiz｜答對 ${n} / ${QUIZ.length}`));
+      [...o.items.keys()].sort((a,b)=>a-b).forEach(k=>{ const r=o.items.get(k); card.appendChild(el("div",null,`第${k}題 ${QUIZ[k-1]?QUIZ[k-1].q:""} → ${r.text} ${r.score===100?"✅":"❌"}`)); });
+      card.appendChild(el("span","en","最近作答 Latest: "+o.time)); box.appendChild(card);
+    });
+  }
+  mineRows.filter(r=>r.kind!=="quiz"&&(!kind||r.kind===kind)).reverse().forEach(r=>{
+    const card=el("article","box"+(r.feedback||r.rating?" done":""));
+    if(r.kind==="write"){
+      const v=VOCAB.find(x=>x.w===r.item);
+      card.appendChild(el("h3",null,`${r.name}｜第三頁 手寫｜${r.time}`));
+      card.appendChild(el("div",null,"聽寫的詞：「"+r.item+"」"+(v?"　"+v.py+"　"+v.en:"")));
+      const img=el("img"); img.style.cssText="max-width:100%;border:1px solid #ccc;border-radius:10px"; img.className="hidden";
+      const get=btn("🖼️ 看學生寫的字","View handwriting",async()=>{ get.disabled=true; try{ const j=await api({action:"file",password:teacherPw,id:r.id}); img.src=`data:${j.mime};base64,${j.data}`; img.classList.remove("hidden"); get.classList.add("hidden"); }catch(e){ get.disabled=false; alert("讀取失敗 Failed to load"); } });
+      card.append(get,img);
+    } else {
+      const s=SENT[Number(r.item)-1];
+      card.appendChild(el("h3",null,`${r.name}｜第四頁 錄音｜第${r.item}句｜${r.time}`));
+      card.appendChild(el("div",null,"課文："+(s?s.zh:"")));
+      card.appendChild(el("div",null,"電腦聽到："+(r.text||"（無）")+"　分數："+(r.score===""?"（無）":r.score)));
+      const a=el("audio","hidden"); a.controls=true;
+      const get=btn("▶️ 聽錄音","Listen",async()=>{ get.disabled=true; try{ const j=await api({action:"file",password:teacherPw,id:r.id}); a.src=`data:${j.mime};base64,${j.data}`; a.classList.remove("hidden"); get.classList.add("hidden"); a.play().catch(()=>{}); }catch(e){ get.disabled=false; alert("讀取失敗 Failed to load"); } });
+      card.append(get,a);
+    }
+    feedbackControls(card,r); box.appendChild(card);
+  });
+  if(!box.children.length) box.appendChild(bi("div","還沒有資料。","Nothing yet.","box"));
+}
+
+/* ---------- 切換頁面與事件 ---------- */
+const TABS=[["p1","第一頁 看圖聽對話","Look & listen"],["p2","第二頁 聽力理解","Quiz"],["p3","第三頁 生詞與聽寫","Vocabulary & dictation"],["p4","第四頁 朗讀與錄音","Read & record"]];
+function gotoTab(id){
+  stopAllSound(); playingAll=false; allRun++; updPlayBtn(); mark(-1);
+  if(rec.state==="recording") stopRec();
+  document.querySelectorAll(".pg").forEach(p=>p.classList.toggle("hidden",p.id!==id));
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===id));
+  if(id==="p3") initPad();
+  if(id!=="p3"&&dict.active) finishDict();   // 離開時也會把寫好的字送出
+}
+function resetAll(){
+  session++; stopAllSound(); playingAll=false; allRun++; clearInterval(dict.timer); dict.active=false;
+  if(rec.state==="recording") stopRec(); if(scoreL){ scoreL.stop(); scoreL=null; }
+  user=null; teacherPw=""; rows=[]; S.length=0; curS=0; sent.rec.clear(); sent.write.clear(); pad.strokes=[]; padSchedule();
+  $("list").replaceChildren(); $("sForm").reset(); $("tForm").reset(); $("fbPanel").classList.add("hidden");
+  $("dAns").classList.add("hidden"); $("dStat").replaceChildren(); $("dLeft").textContent="15"; $("dDone").disabled=true; $("dAgain").disabled=true;
+}
+TABS.forEach(t=>{ const b=bi("button",t[1],t[2]); b.type="button"; b.dataset.t=t[0]; b.onclick=()=>gotoTab(t[0]); $("tabs").appendChild(b); });
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+$("home").onclick=()=>{ resetAll(); show("landing"); };
+$("sForm").onsubmit=e=>{
+  e.preventDefault(); const name=$("name").value.trim(); if(!name) return;
+  user={name,pin:$("pin").value}; session++;
+  setBi($("hello"),`${name}，你好！加油！`,`Hi ${name}! You can do it!`);
+  buildP1(); buildP2(); buildVocab(); buildP4(); renderSent(); show("app"); gotoTab("p1");
+  if(CONFIG.API_URL) api({action:"mine",name:user.name,pin:user.pin}).then(j=>{ j.items.forEach(x=>{ if(x.kind==="rec") sent.rec.add(Number(x.item)-1); }); buildP4(); }).catch(()=>{});
+};
+$("tForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(!CONFIG.API_URL){ alert("請先依照使用說明連接後臺。\nPlease connect the backend first."); return; }
+  teacherPw=$("tpw").value;
+  try{ await loadTeacher(); show("teacher"); }catch(err){ alert("登入失敗，請檢查密碼和後臺設定。\nLogin failed. Check the password and backend setup."); }
+};
+$("tReload").onclick=()=>loadTeacher().catch(()=>alert("讀取失敗 Failed to load"));
+$("fStu").onchange=renderTeacher; $("fKind").onchange=renderTeacher;
+$("playAll").onclick=playAll;
+$("pyBtn").onclick=()=>{ showPy=!showPy; document.querySelectorAll(".line .x").forEach(x=>x.classList.toggle("hidden",!showPy)); setBi($("pyBtn"),showPy?"🔤 隱藏拼音和英文":"🔤 顯示拼音和英文",showPy?"Hide pinyin and English":"Show pinyin and English"); };
+$("dStart").onclick=startDict; $("dAgain").onclick=()=>dict.word&&say(dict.word.w,0.7); $("dDone").onclick=finishDict;
+$("sayS").onclick=()=>say(SENT[curS].zh,0.9); $("sayS2").onclick=()=>say(SENT[curS].zh,0.6);
+$("recBtn").onclick=toggleRec; $("scoreBtn").onclick=scoreAgain;
+$("fbBtn").onclick=showFb; $("fbClose").onclick=()=>$("fbPanel").classList.add("hidden");
+if(!CONFIG.API_URL) $("demo").classList.remove("hidden");
+</script>
+</body>
+</html>
