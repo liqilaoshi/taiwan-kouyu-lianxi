@@ -98,6 +98,7 @@ header.top{display:flex;justify-content:space-between;align-items:center;gap:8px
 </section>
 
 <section id="app" class="hidden">
+  <div class="chips" id="dsw" style="margin:8px 0"></div>
   <div class="tabs" id="tabs"></div>
   <h2 id="hello"></h2>
 
@@ -213,27 +214,48 @@ header.top{display:flex;justify-content:space-between;align-items:center;gap:8px
 <script>
 /* ===== 老師只需要改這裡 ===== */
 const CONFIG = {
-  API_URL: "https://script.google.com/macros/s/AKfycbzq7yUEyJaelGJO2xjYSgkbulU4E2oOGwIRQUCtj7G56CgeeJLOkn1jpgLy0TTRKakz/exec",           // 貼上 Google Apps Script 的網址（結尾是 /exec）
-  IMAGE: "https://iili.io/p7Pgcvaz.png"    // 課文插圖的檔名（找到「請替換.jpg」，換成您的圖片檔名）
+  API_URL: "https://script.google.com/macros/s/AKfycbwQtVip2ZmsfgtnW_xJR2-iarwa-H03MahpkhHbpn_icvxAFEErhXa5j910J3BH_6Za/exec",           // 貼上 Google Apps Script 的網址（結尾是 /exec）
+  IMAGE: "https://iili.io/8P1fU9ts.png",   // 對話一的插圖檔名（找到「請替換.jpg」，換成您的圖片檔名）
+  IMAGE2: "https://iili.io/xwawWhUu.png"   // 對話二的插圖檔名
 };
 /* =========================== */
 
 /* 課文：每一句的 audio 都是「請替換.mp3」。換成您的音檔檔名即可；沒換的句子會用台灣口音的電腦語音。 */
-const DIALOGUE = [
- {who:"如玉", zh:"林先生，你好，我是白如玉，來看房子。", py:"Lín xiānshēng, nǐ hǎo, wǒ shì Bái Rúyù, lái kàn fángzi.", en:"Mr. Lin, hello. I'm Bai Ruyu. I've come to see the apartment.", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-F1.mp3"},
- {who:"房東", zh:"白小姐，妳好，請進。", py:"Bái xiǎojiě, nǐ hǎo, qǐng jìn.", en:"Ms. Bai, hello. Please come in.", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-M2-1.mp3"},
- {who:"房東", zh:"這裡是客廳，廚房在左邊，右邊有浴室。", py:"Zhèlǐ shì kètīng, chúfáng zài zuǒbiān, yòubiān yǒu yùshì.", en:"This is the living room. The kitchen is on the left and there is a bathroom on the right.", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-M1.mp3"},
- {who:"如玉", zh:"房子很不錯。", py:"Fángzi hěn búcuò.", en:"The place is quite nice.", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-F2.mp3"},
- {who:"房東", zh:"這裡很方便，附近有超市和捷運站，走路五分鐘就到了。", py:"Zhèlǐ hěn fāngbiàn, fùjìn yǒu chāoshì hé jiéyùnzhàn, zǒulù wǔ fēnzhōng jiù dào le.", en:"It is very convenient here. There is a supermarket and an MRT station nearby, only a five-minute walk.", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-M2.mp3"},
- {who:"如玉", zh:"現在有人住嗎？", py:"Xiànzài yǒu rén zhù ma?", en:"Is anyone living here now?", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-F3.mp3"},
- {who:"房東", zh:"有。還有兩間空房間，一間是套房，一間不是。", py:"Yǒu. Hái yǒu liǎng jiān kōng fángjiān, yì jiān shì tàofáng, yì jiān bú shì.", en:"Yes. There are also two vacant rooms. One is a suite and one is not.", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-M3.mp3"},
- {who:"如玉", zh:"我想看套房。房間裡面可以上網嗎？", py:"Wǒ xiǎng kàn tàofáng. Fángjiān lǐmiàn kěyǐ shàngwǎng ma?", en:"I'd like to see the suite. Can I get online in the room?", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-F4.mp3"},
- {who:"房東", zh:"可以。妳覺得這間房間怎麼樣？妳想租嗎？", py:"Kěyǐ. Nǐ juéde zhè jiān fángjiān zěnmeyàng? Nǐ xiǎng zū ma?", en:"Yes. What do you think of this room? Would you like to rent it?", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-M4.mp3"},
- {who:"如玉", zh:"我回去想想，再打電話給你。", py:"Wǒ huíqù xiǎngxiang, zài dǎ diànhuà gěi nǐ.", en:"Let me go back and think about it. Then I'll call you.", audio:"https://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-F5.mp3"}
+const LINES1 = [
+ {who:"如玉", zh:"林先生，你好，我是白如玉，來看房子。", py:"Lín xiānshēng, nǐ hǎo, wǒ shì Bái Rúyù, lái kàn fángzi.", en:"Mr. Lin, hello. I'm Bai Ruyu. I've come to see the apartment.", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-F1.mp3"},
+ {who:"房東", zh:"白小姐，妳好，請進。", py:"Bái xiǎojiě, nǐ hǎo, qǐng jìn.", en:"Ms. Bai, hello. Please come in.", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-M2-1.mp3"},
+ {who:"房東", zh:"這裡是客廳，廚房在左邊，右邊有浴室。", py:"Zhèlǐ shì kètīng, chúfáng zài zuǒbiān, yòubiān yǒu yùshì.", en:"This is the living room. The kitchen is on the left and there is a bathroom on the right.", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-M1.mp3"},
+ {who:"如玉", zh:"房子很不錯。", py:"Fángzi hěn búcuò.", en:"The place is quite nice.", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-F2.mp3"},
+ {who:"房東", zh:"這裡很方便，附近有超市和捷運站，走路五分鐘就到了。", py:"Zhèlǐ hěn fāngbiàn, fùjìn yǒu chāoshì hé jiéyùnzhàn, zǒulù wǔ fēnzhōng jiù dào le.", en:"It is very convenient here. There is a supermarket and an MRT station nearby, only a five-minute walk.", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-M2.mp3"},
+ {who:"如玉", zh:"現在有人住嗎？", py:"Xiànzài yǒu rén zhù ma?", en:"Is anyone living here now?", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-F3.mp3"},
+ {who:"房東", zh:"有。還有兩間空房間，一間是套房，一間不是。", py:"Yǒu. Hái yǒu liǎng jiān kōng fángjiān, yì jiān shì tàofáng, yì jiān bú shì.", en:"Yes. There are also two vacant rooms. One is a suite and one is not.", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-M3.mp3"},
+ {who:"如玉", zh:"我想看套房。房間裡面可以上網嗎？", py:"Wǒ xiǎng kàn tàofáng. Fángjiān lǐmiàn kěyǐ shàngwǎng ma?", en:"I'd like to see the suite. Can I get online in the room?", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-F4.mp3"},
+ {who:"房東", zh:"可以。妳覺得這間房間怎麼樣？妳想租嗎？", py:"Kěyǐ. Nǐ juéde zhè jiān fángjiān zěnmeyàng? Nǐ xiǎng zū ma?", en:"Yes. What do you think of this room? Would you like to rent it?", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-M4.mp3"},
+ {who:"如玉", zh:"我回去想想，再打電話給你。", py:"Wǒ huíqù xiǎngxiang, zài dǎ diànhuà gěi nǐ.", en:"Let me go back and think about it. Then I'll call you.", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11-F5.mp3"}
 ];
 
+const LINES2 = [
+ {who:"如玉", zh:"喂，房東先生，你好，我是白如玉，你收到我的房租了嗎？", py:"Wéi, fángdōng xiānshēng, nǐ hǎo, wǒ shì Bái Rúyù, nǐ shōudào wǒ de fángzū le ma?", en:"Hello, Mr. Landlord. I'm Bai Ruyu. Did you receive my rent?", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11b-F1.mp3"},
+ {who:"房東", zh:"我已經收到了，謝謝。妳習慣了嗎？", py:"Wǒ yǐjīng shōudào le, xièxie. Nǐ xíguàn le ma?", en:"I've already received it, thank you. Have you gotten used to it?", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11v-M1.mp3"},
+ {who:"如玉", zh:"習慣了。可是，有一個問題，熱水器的水好像不熱。", py:"Xíguàn le. Kěshì, yǒu yí ge wèntí, rèshuǐqì de shuǐ hǎoxiàng bú rè.", en:"Yes, I have. But there's a problem: the water from the water heater doesn't seem hot.", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11b-F2.mp3"},
+ {who:"房東", zh:"今天我會去看看。妳什麼時候有空？晚上可以嗎？", py:"Jīntiān wǒ huì qù kànkan. Nǐ shénme shíhou yǒu kòng? Wǎnshang kěyǐ ma?", en:"I'll go take a look today. When are you free? Is tonight OK?", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11b-M2.mp3"},
+ {who:"如玉", zh:"不好意思，今天晚上我有事。", py:"Bù hǎoyìsi, jīntiān wǎnshang wǒ yǒu shì.", en:"Sorry, I have something on tonight.", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11b-F3.mp3"},
+ {who:"房東", zh:"沒關係，明天下午呢？", py:"Méi guānxi, míngtiān xiàwǔ ne?", en:"No problem. How about tomorrow afternoon?", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11b-M3.mp3"},
+ {who:"如玉", zh:"好，我在家等你。", py:"Hǎo, wǒ zài jiā děng nǐ.", en:"OK, I'll wait for you at home.", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11b-F4.mp3"},
+ {who:"房東", zh:"那我明天下午兩點到。還有問題嗎？", py:"Nà wǒ míngtiān xiàwǔ liǎng diǎn dào. Hái yǒu wèntí ma?", en:"Then I'll arrive at two tomorrow afternoon. Are there any other problems?", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11b-M4.mp3"},
+ {who:"如玉", zh:"我想買電視。請問可以幫我裝有線電視嗎？", py:"Wǒ xiǎng mǎi diànshì. Qǐngwèn kěyǐ bāng wǒ zhuāng yǒuxiàn diànshì ma?", en:"I want to buy a TV. May I ask if you can help me install cable TV?", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11b-F5.mp3"},
+ {who:"房東", zh:"可以，不過妳得自己付錢。", py:"Kěyǐ, búguò nǐ děi zìjǐ fù qián.", en:"Yes, but you have to pay for it yourself.", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11b-M5.mp3"},
+ {who:"如玉", zh:"好的，謝謝你。", py:"Hǎo de, xièxie nǐ.", en:"OK, thank you.", audio:"http://liqilaoshi.github.io/taiwan-kouyu-lianxi/L11b-F6.mp3"}
+];
+/* 兩段對話 */
+const DLG = [
+ {zh:"對話一", en:"Dialogue I", img:CONFIG.IMAGE, lines:LINES1},
+ {zh:"對話二", en:"Dialogue II", img:CONFIG.IMAGE2, lines:LINES2}
+];
+let cd = 0, DIALOGUE = DLG[0].lines;
+
 /* 第二頁題目（老師可自行修改）a = 正確選項的位置，0 是第一個 */
-const QUIZ = [
+const QUIZ1 = [
  {q:"如玉來做什麼？", qe:"Why did Ruyu come?", o:[["看房子","To see the apartment"],["買房子","To buy a house"],["找朋友","To find a friend"]], a:0},
  {q:"廚房在哪裡？", qe:"Where is the kitchen?", o:[["在左邊","On the left"],["在右邊","On the right"],["在浴室裡面","Inside the bathroom"]], a:0},
  {q:"從房子走路到超市和捷運站要多久？", qe:"How long is the walk to the supermarket and the MRT station?", o:[["三分鐘","3 minutes"],["五分鐘","5 minutes"],["十五分鐘","15 minutes"]], a:1},
@@ -241,7 +263,16 @@ const QUIZ = [
  {q:"如玉最後怎麼說？", qe:"What did Ruyu say at the end?", o:[["她馬上租","She will rent it right away"],["她回去想想，再打電話","She will think about it and call back"],["她不想租","She does not want to rent it"]], a:1}
 ];
 
-const VOCAB = [
+const QUIZ2 = [
+ {q:"如玉問房東什麼？", qe:"What did Ruyu ask the landlord?", o:[["他收到房租了嗎","Whether he received the rent"],["他吃飯了嗎","Whether he has eaten"],["他有沒有電視","Whether he has a TV"]], a:0},
+ {q:"熱水器有什麼問題？", qe:"What is wrong with the water heater?", o:[["水太熱","The water is too hot"],["水好像不熱","The water doesn't seem hot"],["沒有水","There is no water"]], a:1},
+ {q:"今天晚上房東可以去看熱水器嗎？", qe:"Can the landlord come to look at the water heater tonight?", o:[["不可以，房東有事","No, the landlord is busy"],["可以，如玉有空","Yes, Ruyu is free"],["不可以，如玉晚上有事","No, Ruyu is busy tonight"]], a:2},
+ {q:"房東明天什麼時候到？", qe:"When will the landlord arrive tomorrow?", o:[["今天晚上八點","Tonight at 8"],["明天下午兩點","Tomorrow at 2 p.m."],["後天下午兩點","The day after tomorrow at 2 p.m."]], a:1},
+ {q:"有線電視要誰付錢？", qe:"Who pays for the cable TV?", o:[["房東付錢","The landlord"],["如玉自己付錢","Ruyu herself"],["朋友付錢","A friend"]], a:1}
+];
+const QUIZ = QUIZ1.map((q,i)=>({...q,d:0,n:i+1})).concat(QUIZ2.map((q,i)=>({...q,d:1,n:i+1})));
+
+const VOCAB1 = [
  ["租","zū","ㄗㄨ","(V)","to rent"],["房東","fángdōng","ㄈㄤˊ ㄉㄨㄥ","(N)","landlord"],["客廳","kètīng","ㄎㄜˋ ㄊㄧㄥ","(N)","living room"],
  ["廚房","chúfáng","ㄔㄨˊ ㄈㄤˊ","(N)","kitchen"],["左邊","zuǒbiān","ㄗㄨㄛˇ ㄅㄧㄢ","(N)","left (side)"],["右邊","yòubiān","ㄧㄡˋ ㄅㄧㄢ","(N)","right (side)"],
  ["浴室","yùshì","ㄩˋ ㄕˋ","(N)","bathroom"],["超市","chāoshì","ㄔㄠ ㄕˋ","(N)","supermarket"],["走路","zǒulù","ㄗㄡˇ ㄌㄨˋ","(V-sep)","to walk"],
@@ -251,15 +282,37 @@ const VOCAB = [
  ["再","zài","ㄗㄞˋ","(Adv)","and then"],["電話","diànhuà","ㄉㄧㄢˋ ㄏㄨㄚˋ","(N)","telephone"],["給","gěi","ㄍㄟˇ","(Prep)","to"],
  ["林","Lín","ㄌㄧㄣˊ","(Name)","Chinese last name, common in Taiwan"],["打電話","dǎ diànhuà","ㄉㄚˇ ㄉㄧㄢˋ ㄏㄨㄚˋ","(Phrase)","to make a phone call"]
 ].map(a=>({w:a[0],py:a[1],zy:a[2],pos:a[3],en:a[4]}));
+const VOCAB2 = [
+ ["喂","wéi","ㄨㄟˊ","(Ptc)","a particle used in addressing people, especially over the phone"],["房租","fángzū","ㄈㄤˊ ㄗㄨ","(N)","rent (for a room or a house)"],["已經","yǐjīng","ㄧˇ ㄐㄧㄥ","(Adv)","already"],
+ ["習慣","xíguàn","ㄒㄧˊ ㄍㄨㄢˋ","(Vs)","to get settled down, to get used to"],["問題","wèntí","ㄨㄣˋ ㄊㄧˊ","(N)","problem, question"],["熱水器","rèshuǐqì","ㄖㄜˋ ㄕㄨㄟˇ ㄑㄧˋ","(N)","water heater"],
+ ["好像","hǎoxiàng","ㄏㄠˇ ㄒㄧㄤˋ","(Adv)","to seem to be, to appear to be (often used to take the edge off a comment)"],["會","huì","ㄏㄨㄟˋ","(Vaux)","will"],["等","děng","ㄉㄥˇ","(V)","to wait for"],
+ ["那","nà","ㄋㄚˋ","(Ptc)","then, in that case"],["裝","zhuāng","ㄓㄨㄤ","(V)","to install"],["不過","búguò","ㄅㄨˊ ㄍㄨㄛˋ","(Conj)","however, but"],["付","fù","ㄈㄨˋ","(V)","to pay"],
+ ["收到","shōudào","ㄕㄡ ㄉㄠˋ","(Phrase)","to receive"],["不好意思","bùhǎo yìsi","ㄅㄨˋ ㄏㄠˇ ㄧˋ ㄙ˙","(Phrase)","sorry"],["沒關係","méi guānxi","ㄇㄟˊ ㄍㄨㄢ ㄒㄧ˙","(Phrase)","Not a problem."],
+ ["有線電視","yǒuxiàn diànshì","ㄧㄡˇ ㄒㄧㄢˋ ㄉㄧㄢˋ ㄕˋ","(Phrase)","cable TV"]
+].map(a=>({w:a[0],py:a[1],zy:a[2],pos:a[3],en:a[4]}));
+const VOCAB_BY = [VOCAB1,VOCAB2];
+const VOCAB_ALL = VOCAB1.map(v=>({...v,d:0})).concat(VOCAB2.map(v=>({...v,d:1})));
+let VOCAB = VOCAB1;
 
-const SENT = [
- {zh:DIALOGUE[0].zh, py:DIALOGUE[0].py, en:DIALOGUE[0].en},
- {zh:DIALOGUE[2].zh, py:DIALOGUE[2].py, en:DIALOGUE[2].en},
- {zh:DIALOGUE[4].zh, py:DIALOGUE[4].py, en:DIALOGUE[4].en},
+const SENT1 = [
+ {zh:LINES1[0].zh, py:LINES1[0].py, en:LINES1[0].en},
+ {zh:LINES1[2].zh, py:LINES1[2].py, en:LINES1[2].en},
+ {zh:LINES1[4].zh, py:LINES1[4].py, en:LINES1[4].en},
  {zh:"還有兩間空房間，一間是套房，一間不是。", py:"Hái yǒu liǎng jiān kōng fángjiān, yì jiān shì tàofáng, yì jiān bú shì.", en:"There are also two vacant rooms. One is a suite and one is not."},
- {zh:DIALOGUE[7].zh, py:DIALOGUE[7].py, en:DIALOGUE[7].en},
- {zh:DIALOGUE[9].zh, py:DIALOGUE[9].py, en:DIALOGUE[9].en}
+ {zh:LINES1[7].zh, py:LINES1[7].py, en:LINES1[7].en},
+ {zh:LINES1[9].zh, py:LINES1[9].py, en:LINES1[9].en}
 ];
+
+const SENT2 = [
+ {zh:LINES2[0].zh, py:LINES2[0].py, en:LINES2[0].en},
+ {zh:LINES2[2].zh, py:LINES2[2].py, en:LINES2[2].en},
+ {zh:LINES2[3].zh, py:LINES2[3].py, en:LINES2[3].en},
+ {zh:LINES2[7].zh, py:LINES2[7].py, en:LINES2[7].en},
+ {zh:LINES2[8].zh, py:LINES2[8].py, en:LINES2[8].en},
+ {zh:LINES2[9].zh, py:LINES2[9].py, en:LINES2[9].en}
+];
+const SENT = SENT1.map((x,i)=>({...x,d:0,n:i+1})).concat(SENT2.map((x,i)=>({...x,d:1,n:i+1})));
+
 
 const $ = id => document.getElementById(id);
 const el = (t,c,x) => { const e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e; };
@@ -334,8 +387,8 @@ async function say(text,rate,quiet){ stopAllSound(); const my=playToken; await t
 let showPy=false, playingAll=false, allRun=0;
 function buildP1(){
   const col=$("imgcol"); col.replaceChildren();
-  const img=el("img"); img.alt="第十一課對話插圖 Lesson 11 dialogue picture"; img.src=encodeURI(CONFIG.IMAGE);
-  const ph=bi("div","請放上課文插圖："+CONFIG.IMAGE,"Please add the lesson picture: "+CONFIG.IMAGE,"ph"); ph.classList.add("hidden");
+  const img=el("img"); img.alt="第十一課對話插圖 Lesson 11 dialogue picture"; img.src=encodeURI(DLG[cd].img);
+  const ph=bi("div","請放上課文插圖："+DLG[cd].img,"Please add the lesson picture: "+DLG[cd].img,"ph"); ph.classList.add("hidden");
   img.onerror=()=>{ img.classList.add("hidden"); ph.classList.remove("hidden"); };
   col.append(img,ph);
   const list=$("dlgList"); list.replaceChildren();
@@ -368,11 +421,13 @@ async function playAll(){
 }
 
 /* ---------- 第二頁 ---------- */
-const quizDone={};
+const quizDone={}, quizPick={};
+function resetQuiz(){ Object.keys(quizDone).forEach(k=>delete quizDone[k]); Object.keys(quizPick).forEach(k=>delete quizPick[k]); }
 function buildP2(){
-  const box=$("quiz"); box.replaceChildren(); Object.keys(quizDone).forEach(k=>delete quizDone[k]); updQ();
+  const box=$("quiz"); box.replaceChildren();
   QUIZ.forEach((q,qi)=>{
-    const card=el("div","box"); card.appendChild(bi("h3",`${qi+1}. ${q.q}`,q.qe));
+    if(q.d!==cd) return;
+    const card=el("div","box"); card.appendChild(bi("h3",`${q.n}. ${q.q}`,q.qe));
     card.appendChild(btn("🔊 聽問題","Listen",()=>say(q.q,0.9)));
     const opts=[];
     q.o.forEach((o,oi)=>{
@@ -382,16 +437,26 @@ function buildP2(){
     });
     const out=el("div","help hidden"), st=el("div");
     card.append(out,st); box.appendChild(card);
+    if(qi in quizPick) showAnswer(qi,quizPick[qi],opts,out);
   });
+  updQ();
 }
-function updQ(){ const n=Object.values(quizDone).filter(Boolean).length, a=Object.keys(quizDone).length; setBi($("qScore"),`答對 ${n} / ${QUIZ.length}（已作答 ${a} 題）`,`${n} correct out of ${QUIZ.length} (${a} answered)`); }
-function answer(qi,oi,opts,out,st){
-  if(qi in quizDone) return;
-  const q=QUIZ[qi], ok=oi===q.a; quizDone[qi]=ok; updQ();
+function updQ(){
+  const idx=QUIZ.map((q,i)=>i).filter(i=>QUIZ[i].d===cd);
+  const a=idx.filter(i=>i in quizDone).length, n=idx.filter(i=>quizDone[i]).length;
+  setBi($("qScore"),`答對 ${n} / ${idx.length}（已作答 ${a} 題）`,`${n} correct out of ${idx.length} (${a} answered)`);
+}
+function showAnswer(qi,oi,opts,out){
+  const q=QUIZ[qi], ok=oi===q.a;
   opts.forEach((b,i)=>{ b.disabled=true; if(i===q.a) b.classList.add("ok"); else if(i===oi) b.classList.add("no"); });
   out.classList.remove("hidden");
   out.replaceChildren(ok?bi("b","✅ 答對了！太棒了！","Correct! Great job!"):bi("b","❌ 沒關係，再想一想。","That's OK. Think again!"));
   out.appendChild(bi("div","正確答案："+"ABC"[q.a]+") "+q.o[q.a][0],"Correct answer: "+q.o[q.a][1]));
+}
+function answer(qi,oi,opts,out,st){
+  if(qi in quizDone) return;
+  const q=QUIZ[qi], ok=oi===q.a; quizDone[qi]=ok; quizPick[qi]=oi; updQ();
+  showAnswer(qi,oi,opts,out);
   say(ok?"答對了！非常棒！":"沒關係，再想一想。",0.95,true);
   trySend(payload({kind:"quiz",item:String(qi+1),text:"ABC"[oi]+") "+q.o[oi][0],score:ok?100:0}),st,null);
 }
@@ -498,7 +563,7 @@ function finishDict(){
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 /* 手機上「錄音」和「語音辨識」會搶麥克風，所以分開做 */
 const separate=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-const SIMP={}; (function(){ const a="来这里厅厨边错运钟现吗还两间网觉么样话给请进", b="來這裡廳廚邊錯運鐘現嗎還兩間網覺麼樣話給請進"; for(let i=0;i<a.length;i++) SIMP[a[i]]=b[i]; })();
+const SIMP={}; (function(){ const a="来这里厅厨边错运钟现吗还两间网觉么样话给请进习惯问题热经会时关系点线电视帮买装钱过个没谢东们对象餵", b="來這裡廳廚邊錯運鐘現嗎還兩間網覺麼樣話給請進習慣問題熱經會時關係點線電視幫買裝錢過個沒謝東們對像喂"; for(let i=0;i<a.length;i++) SIMP[a[i]]=b[i]; })();
 function norm(s){
   let t=""; for(const ch of String(s||"")) t+=SIMP[ch]||ch;
   return t.replace(/[0-9]/g,d=>"〇一二三四五六七八九"[d]).replace(/妳/g,"你").replace(/她/g,"他").replace(/臺/g,"台").replace(/裏/g,"裡").replace(/兩/g,"二").replace(/[^\u4e00-\u9fff〇]/g,"");
@@ -536,7 +601,7 @@ const S=[]; let curS=0;
 const rec={state:"idle"};
 function buildP4(){
   const c=$("chips"); c.replaceChildren();
-  SENT.forEach((s,i)=>{ const b=el("button",i===curS?"on":null,(sent.rec.has(i)?"✅ ":"")+(i+1)); b.type="button"; b.onclick=()=>{ if(rec.state!=="idle") return; curS=i; buildP4(); renderSent(); }; c.appendChild(b); });
+  SENT.forEach((s,i)=>{ if(s.d!==cd) return; const b=el("button",i===curS?"on":null,(sent.rec.has(i)?"✅ ":"")+s.n); b.type="button"; b.onclick=()=>{ if(rec.state!=="idle") return; curS=i; buildP4(); renderSent(); }; c.appendChild(b); });
 }
 function markedTarget(zh,hit){
   const box=document.createDocumentFragment(); let k=0;
@@ -564,7 +629,7 @@ function renderSent(){
 function setRecBtn(){
   const b=$("recBtn"), on=rec.state!=="idle";
   b.className="rec recbtn"; setBi(b,on?"⏹️ 停止錄音":"🎙️ 開始錄音",on?"Stop recording":"Start recording");
-  $("chips").querySelectorAll("button").forEach(x=>x.disabled=on);
+  document.querySelectorAll("#chips button,#dsw button").forEach(x=>x.disabled=on);
   $("scoreBtn").disabled=on;
 }
 function showLive(t){ $("live").textContent="🎤 "+(t||"正在聽…請說出整個句子 Listening… say the whole sentence"); }
@@ -625,7 +690,7 @@ async function showFb(){
     const f=j.items.filter(x=>x.feedback||x.rating).reverse();
     if(!f.length) box.appendChild(bi("p","老師還沒有回饋，請再等一等。","No feedback yet. Please check again later."));
     f.forEach(x=>{
-      const c=el("div","help"), label=x.kind==="rec"?`第四頁 錄音 第${x.item}句`:`第三頁 手寫「${x.item}」`;
+      const sx=x.kind==="rec"?SENT[Number(x.item)-1]:null, c=el("div","help"), label=x.kind==="rec"?(sx?`第四頁 錄音 ${DLG[sx.d].zh} 第${sx.n}句`:"第四頁 錄音"):`第三頁 手寫「${x.item}」`;
       c.appendChild(el("b",null,label+"　"+(x.rating?"⭐".repeat(x.rating):""))); c.appendChild(el("div",null,x.feedback)); c.appendChild(el("span","en",x.time)); box.appendChild(c);
     });
   }catch(e){ box.replaceChildren(bi("p","暫時無法讀取。","Could not load.")); }
@@ -658,23 +723,23 @@ function renderTeacher(){
     mineRows.filter(r=>r.kind==="quiz").forEach(r=>{ if(!by.has(r.student)) by.set(r.student,{name:r.name,items:new Map(),time:r.time}); const o=by.get(r.student); o.items.set(Number(r.item),r); o.time=r.time; });
     by.forEach(o=>{
       const card=el("article","box"); const n=[...o.items.values()].filter(r=>r.score===100).length;
-      card.appendChild(el("h3",null,`${o.name}｜第二頁 答題 Quiz｜答對 ${n} / ${QUIZ.length}`));
-      [...o.items.keys()].sort((a,b)=>a-b).forEach(k=>{ const r=o.items.get(k); card.appendChild(el("div",null,`第${k}題 ${QUIZ[k-1]?QUIZ[k-1].q:""} → ${r.text} ${r.score===100?"✅":"❌"}`)); });
+      card.appendChild(el("h3",null,`${o.name}｜第二頁 答題 Quiz｜已答 ${o.items.size} 題，答對 ${n} 題`));
+      [...o.items.keys()].sort((a,b)=>a-b).forEach(k=>{ const r=o.items.get(k); const qq=QUIZ[k-1]; card.appendChild(el("div",null,`${qq?DLG[qq.d].zh+" 第"+qq.n+"題 "+qq.q:"第"+k+"題"} → ${r.text} ${r.score===100?"✅":"❌"}`)); });
       card.appendChild(el("span","en","最近作答 Latest: "+o.time)); box.appendChild(card);
     });
   }
   mineRows.filter(r=>r.kind!=="quiz"&&(!kind||r.kind===kind)).reverse().forEach(r=>{
     const card=el("article","box"+(r.feedback||r.rating?" done":""));
     if(r.kind==="write"){
-      const v=VOCAB.find(x=>x.w===r.item);
-      card.appendChild(el("h3",null,`${r.name}｜第三頁 手寫｜${r.time}`));
+      const v=VOCAB_ALL.find(x=>x.w===r.item);
+      card.appendChild(el("h3",null,`${r.name}｜第三頁 手寫${v?"｜"+DLG[v.d].zh:""}｜${r.time}`));
       card.appendChild(el("div",null,"聽寫的詞：「"+r.item+"」"+(v?"　"+v.py+"　"+v.en:"")));
       const img=el("img"); img.style.cssText="max-width:100%;border:1px solid #ccc;border-radius:10px"; img.className="hidden";
       const get=btn("🖼️ 看學生寫的字","View handwriting",async()=>{ get.disabled=true; try{ const j=await api({action:"file",password:teacherPw,id:r.id}); img.src=`data:${j.mime};base64,${j.data}`; img.classList.remove("hidden"); get.classList.add("hidden"); }catch(e){ get.disabled=false; alert("讀取失敗 Failed to load"); } });
       card.append(get,img);
     } else {
       const s=SENT[Number(r.item)-1];
-      card.appendChild(el("h3",null,`${r.name}｜第四頁 錄音｜第${r.item}句｜${r.time}`));
+      card.appendChild(el("h3",null,`${r.name}｜第四頁 錄音｜${s?DLG[s.d].zh+" 第"+s.n:"第"+r.item}句｜${r.time}`));
       card.appendChild(el("div",null,"課文："+(s?s.zh:"")));
       card.appendChild(el("div",null,"電腦聽到："+(r.text||"（無）")+"　分數："+(r.score===""?"（無）":r.score)));
       const a=el("audio","hidden"); a.controls=true;
@@ -696,10 +761,24 @@ function gotoTab(id){
   if(id==="p3") initPad();
   if(id!=="p3"&&dict.active) finishDict();   // 離開時也會把寫好的字送出
 }
+function buildDsw(){
+  const c=$("dsw"); c.replaceChildren();
+  DLG.forEach((d,i)=>{ const b=bi("button",d.zh,d.en,i===cd?"on":null); b.type="button"; b.onclick=()=>switchDlg(i); c.appendChild(b); });
+}
+function switchDlg(i){
+  if(i===cd) return;
+  if(rec.state!=="idle"||scoreL){ alert("請先停止錄音。\nPlease stop recording first."); return; }
+  if(dict.active) finishDict();
+  stopAllSound(); playingAll=false; allRun++; updPlayBtn(); mark(-1);
+  cd=i; DIALOGUE=DLG[i].lines; VOCAB=VOCAB_BY[i]; dict.bag=[]; dict.word=null;
+  curS=SENT.findIndex(x=>x.d===cd);
+  pad.strokes=[]; padSchedule(); $("dAns").classList.add("hidden"); $("dStat").replaceChildren(); $("dLeft").textContent="15"; $("dDone").disabled=true; $("dAgain").disabled=true;
+  buildDsw(); buildP1(); buildP2(); buildVocab(); buildP4(); renderSent();
+}
 function resetAll(){
   session++; stopAllSound(); playingAll=false; allRun++; clearInterval(dict.timer); dict.active=false;
   if(rec.state==="recording") stopRec(); if(scoreL){ scoreL.stop(); scoreL=null; }
-  user=null; teacherPw=""; rows=[]; S.length=0; curS=0; sent.rec.clear(); sent.write.clear(); pad.strokes=[]; padSchedule();
+  user=null; teacherPw=""; rows=[]; S.length=0; curS=0; cd=0; DIALOGUE=DLG[0].lines; VOCAB=VOCAB1; dict.bag=[]; dict.word=null; resetQuiz(); sent.rec.clear(); sent.write.clear(); pad.strokes=[]; padSchedule();
   $("list").replaceChildren(); $("sForm").reset(); $("tForm").reset(); $("fbPanel").classList.add("hidden");
   $("dAns").classList.add("hidden"); $("dStat").replaceChildren(); $("dLeft").textContent="15"; $("dDone").disabled=true; $("dAgain").disabled=true;
 }
@@ -710,7 +789,7 @@ $("sForm").onsubmit=e=>{
   e.preventDefault(); const name=$("name").value.trim(); if(!name) return;
   user={name,pin:$("pin").value}; session++;
   setBi($("hello"),`${name}，你好！加油！`,`Hi ${name}! You can do it!`);
-  buildP1(); buildP2(); buildVocab(); buildP4(); renderSent(); show("app"); gotoTab("p1");
+  resetQuiz(); buildDsw(); buildP1(); buildP2(); buildVocab(); buildP4(); renderSent(); show("app"); gotoTab("p1");
   if(CONFIG.API_URL) api({action:"mine",name:user.name,pin:user.pin}).then(j=>{ j.items.forEach(x=>{ if(x.kind==="rec") sent.rec.add(Number(x.item)-1); }); buildP4(); }).catch(()=>{});
 };
 $("tForm").onsubmit=async e=>{
